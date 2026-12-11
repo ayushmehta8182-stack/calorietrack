@@ -366,6 +366,71 @@
           </div>
         </div>
       </div>
+
+      <!-- Daily Steps Card -->
+      <div class="lg:col-span-12 bg-zinc-900 rounded-2xl border border-zinc-800/80 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center shrink-0">
+              <i data-lucide="footprints" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm font-semibold text-zinc-400 uppercase tracking-wider">Daily Steps</h2>
+                <span id="stepsPercentBadge" class="text-[11px] font-bold text-zinc-100 bg-zinc-800 px-2 py-0.5 rounded-full">0% of goal</span>
+                <button id="editStepsGoalBtn" type="button" aria-expanded="false" aria-controls="stepsGoalEditForm"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-200 border border-zinc-700 hover:bg-zinc-700 transition">
+                  <i data-lucide="pencil" class="w-3 h-3"></i>Edit Goal
+                </button>
+              </div>
+              <p class="text-xl font-extrabold text-zinc-50 leading-tight mt-0.5">
+                <span id="stepsCountText">0</span>
+                <span class="text-xs font-medium text-zinc-400">/ <span id="stepsGoalText">8,000</span> steps</span>
+              </p>
+            </div>
+          </div>
+
+          <form id="stepsForm" class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="stepsInput" type="number" min="0" max="200000" step="1" inputmode="numeric"
+              placeholder="Enter pedometer steps..."
+              aria-label="Daily steps count"
+              class="w-full sm:w-48 px-3.5 py-2 rounded-xl border border-zinc-700 text-sm font-semibold focus:outline-none focus:border-zinc-300" />
+            <button id="saveStepsBtn" type="submit"
+              class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs sm:text-sm font-semibold transition shadow-sm shrink-0">
+              Save
+            </button>
+          </form>
+        </div>
+
+        <!-- Inline Daily Step Goal Editor -->
+        <form id="stepsGoalEditForm" class="hidden mt-3 pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="inlineStepsGoalInput" class="text-xs font-semibold text-zinc-400 shrink-0">Daily step goal</label>
+            <input id="inlineStepsGoalInput" type="number" min="500" max="100000" step="100" inputmode="numeric" required
+              class="w-32 px-3 py-1.5 rounded-xl border border-zinc-700 text-xs sm:text-sm font-semibold focus:outline-none focus:border-zinc-300" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="cancelStepsGoalBtn" type="button"
+              class="px-3 py-1.5 rounded-xl border border-zinc-800 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold transition">
+              Cancel
+            </button>
+            <button id="saveInlineStepsGoalBtn" type="submit"
+              class="px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition shadow-sm">
+              Save
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-4">
+          <div class="h-2.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+            <div id="stepsBar" class="bar-fill h-full bg-white rounded-full" style="width: 0%"></div>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between text-[11px] text-zinc-400">
+            <span id="stepsRemainingText">8,000 steps to reach daily goal</span>
+            <span id="stepsProgressLabel" class="font-semibold text-zinc-200">0 / 8,000 steps</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- View Tabs -->
@@ -531,7 +596,7 @@
             </div>
             <input id="miniQuickSearch" type="text" placeholder="Quick filter (e.g., egg, dosa, roti, apple...)"
               class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-black/30 focus:border-zinc-300" />
-            <div id="miniQuickPicks" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+            <div id="miniQuickPicks" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -790,7 +855,7 @@
         <!-- Manual Targets -->
         <form id="goalsForm" class="space-y-4">
           <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Custom Daily Goals</h4>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="goalCaloriesInput" class="block text-xs font-semibold text-zinc-300 mb-1">Calories (kcal)</label>
               <input id="goalCaloriesInput" type="number" min="800" max="8000" required
@@ -799,6 +864,11 @@
             <div>
               <label for="goalWaterInput" class="block text-xs font-semibold text-zinc-300 mb-1">Water (glasses)</label>
               <input id="goalWaterInput" type="number" min="1" max="24" required
+                class="w-full px-3 py-2 rounded-xl border border-zinc-800 text-sm font-semibold focus:outline-none focus:border-zinc-300" />
+            </div>
+            <div>
+              <label for="goalStepsInput" class="block text-xs font-semibold text-zinc-300 mb-1">Daily Steps</label>
+              <input id="goalStepsInput" type="number" min="500" max="100000" step="100" required
                 class="w-full px-3 py-2 rounded-xl border border-zinc-800 text-sm font-semibold focus:outline-none focus:border-zinc-300" />
             </div>
           </div>
@@ -890,7 +960,7 @@
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
     <div class="bg-zinc-900 rounded-2xl shadow-xl border border-zinc-800 w-full max-w-sm p-6">
       <h3 class="text-base font-bold text-zinc-50 mb-1.5">Clear all entries for this day?</h3>
-      <p class="text-xs text-zinc-400 mb-5">This will remove all logged meals and reset water intake for <span id="confirmDateText" class="font-semibold text-zinc-200"></span>.</p>
+      <p class="text-xs text-zinc-400 mb-5">This will remove all logged meals and reset water intake and steps for <span id="confirmDateText" class="font-semibold text-zinc-200"></span>.</p>
       <div class="flex items-center justify-end gap-2">
         <button id="cancelClearBtn" type="button"
           class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-300 bg-zinc-800 hover:bg-zinc-600 transition">
@@ -932,6 +1002,16 @@
       </div>
 
       <div class="p-4 sm:p-5">
+        <!-- 3-Way Calendar View Switch -->
+        <div id="calViewSwitch" class="grid grid-cols-3 gap-1 p-1 mb-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold" role="group" aria-label="Calendar display mode">
+          <button type="button" data-cal-view="both" aria-pressed="true"
+            class="cal-view-btn py-1.5 rounded-lg transition bg-zinc-100 text-zinc-950">Both</button>
+          <button type="button" data-cal-view="calories" aria-pressed="false"
+            class="cal-view-btn py-1.5 rounded-lg transition text-zinc-400 hover:text-white">Calories</button>
+          <button type="button" data-cal-view="steps" aria-pressed="false"
+            class="cal-view-btn py-1.5 rounded-lg transition text-zinc-400 hover:text-white">Steps</button>
+        </div>
+
         <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-zinc-500 mb-2">
           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
@@ -939,17 +1019,20 @@
 
         <!-- Legend & Month Stats -->
         <div class="mt-4 pt-3.5 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-3">
+          <div id="calLegendItems" class="flex flex-wrap items-center gap-3">
             <span class="inline-flex items-center gap-1.5 font-semibold text-zinc-50">
-              <span class="w-3 h-3 rounded-md bg-zinc-800 border border-zinc-600"></span>
-              Within target (<span id="calGreenCount">0</span>)
+              <span class="w-3 h-3 rounded-md bg-zinc-100 border border-zinc-100"></span>
+              <span id="calPrimaryLabel">Within target</span> (<span id="calGreenCount">0</span>)
             </span>
             <span class="inline-flex items-center gap-1.5 font-semibold text-zinc-50">
-              <span class="w-3 h-3 rounded-md bg-zinc-800 border border-zinc-600"></span>
-              Over target (<span id="calRedCount">0</span>)
+              <span class="w-3 h-3 rounded-md bg-zinc-800 border border-dashed border-zinc-400"></span>
+              <span id="calSecondaryLabel">Over target</span> (<span id="calRedCount">0</span>)
+            </span>
+            <span id="calStepsHitLegend" class="inline-flex items-center gap-1 font-semibold text-zinc-400">
+              Steps goal (<span id="calStepsHitCount">0</span>)
             </span>
           </div>
-          <span id="calTargetNote" class="text-zinc-500 font-medium">Goal: 2,000 kcal</span>
+          <span id="calTargetNote" class="text-zinc-500 font-medium">Goal: 1,950 kcal · 8,000 steps</span>
         </div>
       </div>
     </div>
@@ -2271,7 +2354,7 @@
         { id: 'f913', name: 'True Elements Protein Muesli', category: 'Oats & Cereals', calories: 168, protein: 8.0, carbs: 24.0, fat: 4.5, serving: '1 serving (40g)' },
         { id: 'f914', name: 'Pintola All Natural Peanut Butter (Creamy)', category: 'Dairy & Nuts', calories: 206, protein: 9.6, carbs: 6.0, fat: 16.0, serving: '2 tbsp (32g)' },
         { id: 'f915', name: 'Pintola High Protein Dark Chocolate PB', category: 'Dairy & Nuts', calories: 180, protein: 9.6, carbs: 9.5, fat: 11.5, serving: '2 tbsp (32g)' },
-        { id: 'f916', name: 'Alpino High Protein Peanut Butter', category: 'Dairy & Nuts', calories: 188, protein: 9.6, carbs: 7.0, fat: 13.5, serving: '2 tbsp (32g)' },
+        { id: 'f916', name: 'Alpino High Protein Peanut Butter', category: 'Alpino', calories: 188, protein: 9.6, carbs: 7.0, fat: 13.5, serving: '2 tbsp (32g)' },
         { id: 'f917', name: 'MyFitness Chocolate Peanut Butter', category: 'Dairy & Nuts', calories: 197, protein: 7.2, carbs: 9.5, fat: 14.5, serving: '2 tbsp (32g)' },
         { id: 'f918', name: 'The Whole Truth Double Cocoa Protein Bar', category: 'Protein', calories: 257, protein: 20.0, carbs: 24.0, fat: 9.0, serving: '1 bar (67g)' },
         { id: 'f919', name: 'The Whole Truth Coffee Cocoa Protein Bar', category: 'Protein', calories: 257, protein: 20.0, carbs: 24.0, fat: 9.0, serving: '1 bar (67g)' },
@@ -2982,6 +3065,201 @@
       { id: 'f1623', name: 'Tapioca / Kappa Chips (Salted / Chilli)', serving: '1 bowl (30g)', calories: 160, protein: 0.5, carbs: 19.8, fat: 8.8, category: 'Chips & Crisps' },
       { id: 'f1624', name: 'Jackfruit Chips (Kerala Style)', serving: '1 bowl (30g)', calories: 160, protein: 1.1, carbs: 18.2, fat: 9.2, category: 'Chips & Crisps' },
       { id: 'f1625', name: 'Hot Chips Potato Salted / Chilli', serving: '1 bowl (30g)', calories: 164, protein: 2.0, carbs: 15.6, fat: 10.4, category: 'Chips & Crisps' },
+        { id: 'f1626', name: 'Parle Monaco Salted Biscuits', serving: '5 biscuits (15g)', calories: 74, protein: 1.1, carbs: 9.5, fat: 3.5, category: 'Biscuits & Cookies' },
+        { id: 'f1627', name: 'Parle Krackjack Sweet & Salty Biscuits', serving: '5 biscuits (15g)', calories: 75, protein: 1.1, carbs: 10.4, fat: 3.2, category: 'Biscuits & Cookies' },
+        { id: 'f1628', name: 'Parle Hide & Seek Milano Cookies', serving: '3 cookies (30g)', calories: 155, protein: 1.3, carbs: 20.1, fat: 7.7, category: 'Biscuits & Cookies' },
+        { id: 'f1629', name: 'Britannia 50-50 Maska Chaska', serving: '5 biscuits (12g)', calories: 63, protein: 0.9, carbs: 7.7, fat: 3.2, category: 'Biscuits & Cookies' },
+        { id: 'f1630', name: 'Britannia Milk Bikis Biscuits', serving: '4 biscuits (25g)', calories: 125, protein: 1.8, carbs: 17.1, fat: 5.5, category: 'Biscuits & Cookies' },
+        { id: 'f1631', name: 'Britannia Tiger Krunch Choco Chips', serving: '1 mini pack (27g)', calories: 130, protein: 1.6, carbs: 19.4, fat: 5.1, category: 'Biscuits & Cookies' },
+        { id: 'f1632', name: 'Britannia Toastea Premium Bake Rusk', serving: '2 rusks (25g)', calories: 108, protein: 2.3, carbs: 20.2, fat: 2.0, category: 'Biscuits & Cookies' },
+        { id: 'f1633', name: 'Britannia NutriChoice Oats Biscuits', serving: '3 biscuits (25g)', calories: 120, protein: 2.1, carbs: 16.5, fat: 5.1, category: 'Biscuits & Cookies' },
+        { id: 'f1634', name: 'McVitie\'s Digestive Biscuits', serving: '2 biscuits (16g)', calories: 77, protein: 1.1, carbs: 10.6, fat: 3.4, category: 'Biscuits & Cookies' },
+        { id: 'f1635', name: 'Sunfeast Bounce Choco Creme Biscuits', serving: '1 pack (30g)', calories: 139, protein: 1.7, carbs: 21.9, fat: 5.0, category: 'Biscuits & Cookies' },
+        { id: 'f1636', name: 'Sunfeast Bounce Orange Creme Biscuits', serving: '1 pack (30g)', calories: 139, protein: 1.7, carbs: 21.9, fat: 5.0, category: 'Biscuits & Cookies' },
+        { id: 'f1637', name: 'Sunfeast Bounce Elaichi Creme Biscuits', serving: '1 pack (30g)', calories: 139, protein: 1.7, carbs: 21.9, fat: 5.0, category: 'Biscuits & Cookies' },
+        { id: 'f1638', name: 'Threptin High Protein Diskettes', serving: '3 diskettes (12g)', calories: 52, protein: 3.6, carbs: 5.4, fat: 1.8, category: 'Biscuits & Cookies' },
+        { id: 'f1639', name: 'Britannia Treat Croissant (Cocoa / Orange Creme)', serving: '1 pack (45g)', calories: 182, protein: 2.4, carbs: 26.4, fat: 7.4, category: 'Bakery & Desserts' },
+        { id: 'f1640', name: 'Britannia Gobbles Choco Chill Cake', serving: '1 slice (30g)', calories: 126, protein: 1.7, carbs: 17.4, fat: 5.5, category: 'Bakery & Desserts' },
+        { id: 'f1641', name: 'Lotte Original Choco Pie', serving: '1 pie (28g)', calories: 126, protein: 1.4, carbs: 18.8, fat: 5.0, category: 'Bakery & Desserts' },
+        { id: 'f1642', name: 'Sunfeast Yippee! Magic Masala Noodles', serving: '1 pack (70g)', calories: 328, protein: 6.3, carbs: 44.1, fat: 14.0, category: 'Instant Noodles & RTE' },
+        { id: 'f1643', name: 'Wai Wai Ready-to-Eat Chicken Noodles', serving: '1 pack (70g)', calories: 330, protein: 6.3, carbs: 46.2, fat: 13.3, category: 'Instant Noodles & RTE' },
+        { id: 'f1644', name: 'Wai Wai Ready-to-Eat Veg Masala Noodles', serving: '1 pack (70g)', calories: 328, protein: 6.2, carbs: 46.0, fat: 13.2, category: 'Instant Noodles & RTE' },
+        { id: 'f1645', name: 'Nissin Cup Noodles (Mazedaar Masala / Veg)', serving: '1 cup (64g)', calories: 287, protein: 6.0, carbs: 41.0, fat: 11.0, category: 'Instant Noodles & RTE' },
+        { id: 'f1646', name: 'Samyang Buldak Carbonara Ramen', serving: '1 pack (130g)', calories: 548, protein: 8.0, carbs: 84.0, fat: 20.0, category: 'Instant Noodles & RTE' },
+        { id: 'f1647', name: 'Samyang Buldak Carbonara Cup Noodle', serving: '1 cup (105g)', calories: 454, protein: 7.9, carbs: 63.0, fat: 18.9, category: 'Instant Noodles & RTE' },
+        { id: 'f1648', name: 'Samyang Buldak 2x Spicy Hot Chicken Ramen', serving: '1 pack (140g)', calories: 545, protein: 13.0, carbs: 85.0, fat: 17.0, category: 'Instant Noodles & RTE' },
+        { id: 'f1649', name: 'Nongshim Shin Ramyun Instant Noodles', serving: '1 pack (120g)', calories: 537, protein: 11.4, carbs: 81.0, fat: 18.6, category: 'Instant Noodles & RTE' },
+        { id: 'f1650', name: 'Haldiram\'s Punjabi Tadka', serving: '1 serving (35g)', calories: 190, protein: 3.9, carbs: 15.8, fat: 12.4, category: 'Namkeen & Bhujia' },
+        { id: 'f1651', name: 'Haldiram\'s Ratlami Sev', serving: '1 serving (30g)', calories: 176, protein: 4.0, carbs: 11.6, fat: 12.6, category: 'Namkeen & Bhujia' },
+        { id: 'f1652', name: 'Haldiram\'s Classic Nut Cracker', serving: '1 serving (30g)', calories: 190, protein: 6.0, carbs: 7.8, fat: 15.0, category: 'Namkeen & Bhujia' },
+        { id: 'f1653', name: 'Haldiram\'s Cornflakes Mixture', serving: '1 serving (35g)', calories: 188, protein: 3.5, carbs: 18.2, fat: 11.2, category: 'Namkeen & Bhujia' },
+        { id: 'f1654', name: 'Haldiram\'s Mini Bhakarwadi', serving: '1 serving (50g)', calories: 269, protein: 4.0, carbs: 25.0, fat: 17.0, category: 'Namkeen & Bhujia' },
+        { id: 'f1655', name: 'Kissan Mixed Fruit Jam', serving: '1 tbsp (20g)', calories: 57, protein: 0.1, carbs: 14.1, fat: 0.0, category: 'Sauces & Dips' },
+        { id: 'f1656', name: 'Kissan Fresh Tomato Ketchup', serving: '1 tbsp (15g)', calories: 20, protein: 0.2, carbs: 4.7, fat: 0.1, category: 'Sauces & Dips' },
+        { id: 'f1657', name: 'Hershey\'s Chocolate Syrup', serving: '1 tbsp (20g)', calories: 55, protein: 0.3, carbs: 13.3, fat: 0.1, category: 'Sauces & Dips' },
+        { id: 'f1659', name: 'Veeba Eggless Mayonnaise', serving: '1 tbsp (15g)', calories: 55, protein: 0.0, carbs: 1.9, fat: 5.3, category: 'Sauces & Dips' },
+        { id: 'f1660', name: 'Tata Soulfull Ragi Bites Choco Fills', serving: '1 bowl (30g)', calories: 136, protein: 1.5, carbs: 22.4, fat: 4.5, category: 'Oats & Cereals' },
+        { id: 'f1662', name: 'McDonald\'s McVeggie Burger', serving: '1 burger (169g)', calories: 422, protein: 9.0, carbs: 56.0, fat: 18.0, category: 'Fast Food' },
+        { id: 'f1663', name: 'McDonald\'s McSpicy Paneer Burger', serving: '1 burger (199g)', calories: 645, protein: 20.3, carbs: 52.0, fat: 39.5, category: 'Fast Food' },
+        { id: 'f1664', name: 'McDonald\'s McSpicy Chicken Burger', serving: '1 burger (186g)', calories: 451, protein: 22.0, carbs: 48.0, fat: 19.0, category: 'Fast Food' },
+        { id: 'f1665', name: 'McDonald\'s Veg Maharaja Mac', serving: '1 burger (310g)', calories: 766, protein: 20.0, carbs: 86.0, fat: 38.0, category: 'Fast Food' },
+        { id: 'f1666', name: 'McDonald\'s Chicken Maharaja Mac', serving: '1 burger (285g)', calories: 674, protein: 32.0, carbs: 60.0, fat: 34.0, category: 'Fast Food' },
+        { id: 'f1667', name: 'McDonald\'s McSpicy Fried Chicken', serving: '1 pc (115g)', calories: 249, protein: 17.3, carbs: 14.0, fat: 13.8, category: 'Fast Food' },
+        { id: 'f1668', name: 'McDonald\'s Sausage McMuffin with Egg', serving: '1 muffin (165g)', calories: 354, protein: 22.5, carbs: 28.0, fat: 16.9, category: 'Fast Food' },
+        { id: 'f1669', name: 'McDonald\'s McFlurry with Oreo', serving: '1 regular (337g)', calories: 570, protein: 13.4, carbs: 86.1, fat: 19.1, category: 'Fast Food' },
+        { id: 'f1670', name: 'KFC Veg Zinger Burger', serving: '1 burger (230g)', calories: 613, protein: 14.0, carbs: 83.0, fat: 25.0, category: 'Fast Food' },
+        { id: 'f1671', name: 'KFC Paneer Zinger Burger', serving: '1 burger (225g)', calories: 678, protein: 25.0, carbs: 59.0, fat: 38.0, category: 'Fast Food' },
+        { id: 'f1672', name: 'KFC Spicy Zinger Burger', serving: '1 burger (215g)', calories: 444, protein: 28.0, carbs: 47.0, fat: 16.0, category: 'Fast Food' },
+        { id: 'f1673', name: 'KFC Classic Chicken Krisper', serving: '1 burger (150g)', calories: 409, protein: 17.0, carbs: 47.0, fat: 17.0, category: 'Fast Food' },
+        { id: 'f1674', name: 'KFC Smoky Grilled Chicken', serving: '1 pc (110g)', calories: 171, protein: 21.0, carbs: 3.0, fat: 8.3, category: 'Fast Food' },
+        { id: 'f1675', name: 'KFC Boneless Chicken Strips (2 pcs)', serving: '2 pcs (85g)', calories: 235, protein: 18.0, carbs: 16.0, fat: 11.0, category: 'Fast Food' },
+        { id: 'f1676', name: 'KFC Chizza', serving: '1 serve (190g)', calories: 474, protein: 36.0, carbs: 24.0, fat: 26.0, category: 'Fast Food' },
+        { id: 'f1677', name: 'KFC Classic Chicken Rice Bowlz', serving: '1 bowl (360g)', calories: 550, protein: 36.0, carbs: 61.0, fat: 18.0, category: 'Fast Food' },
+        { id: 'f1678', name: 'KFC Veg Rice Bowlz', serving: '1 bowl (305g)', calories: 421, protein: 9.0, carbs: 76.0, fat: 9.0, category: 'Fast Food' },
+        { id: 'f1679', name: 'KFC Single Chicken Roll', serving: '1 roll (150g)', calories: 464, protein: 14.0, carbs: 57.0, fat: 20.0, category: 'Fast Food' },
+        { id: 'f1680', name: 'Domino\'s Indi Tandoori Paneer Pizza (1 slice)', serving: '1 med slice (100g)', calories: 238, protein: 7.5, carbs: 24.3, fat: 12.3, category: 'Fast Food' },
+        { id: 'f1681', name: 'Domino\'s Paneer Makhani Pizza (1 slice)', serving: '1 med slice (100g)', calories: 246, protein: 9.5, carbs: 23.3, fat: 12.8, category: 'Fast Food' },
+        { id: 'f1682', name: 'Domino\'s Veg Extravaganza Pizza (1 slice)', serving: '1 med slice (100g)', calories: 196, protein: 7.3, carbs: 23.8, fat: 8.0, category: 'Fast Food' },
+        { id: 'f1683', name: 'Domino\'s Taco Mexicana Veg', serving: '1 pc (90g)', calories: 248, protein: 7.0, carbs: 28.0, fat: 12.0, category: 'Fast Food' },
+        { id: 'f1684', name: 'Domino\'s Zingy Parcel Veg', serving: '1 pc (85g)', calories: 229, protein: 6.5, carbs: 27.0, fat: 10.6, category: 'Fast Food' },
+        { id: 'f1685', name: 'Domino\'s Creamy Tomato Pasta Veg', serving: '1 bowl (220g)', calories: 440, protein: 13.0, carbs: 58.0, fat: 17.3, category: 'Fast Food' },
+        { id: 'f1686', name: 'Burger King Fiery Chicken Burger', serving: '1 burger (247g)', calories: 503, protein: 23.0, carbs: 62.0, fat: 18.1, category: 'Fast Food' },
+        { id: 'f1687', name: 'Burger King Paneer Royale Wrap', serving: '1 wrap (234g)', calories: 674, protein: 25.3, carbs: 63.2, fat: 35.6, category: 'Fast Food' },
+        { id: 'f1688', name: 'Burger King Fiery Chicken Wrap', serving: '1 wrap (252g)', calories: 484, protein: 19.8, carbs: 50.6, fat: 22.5, category: 'Fast Food' },
+        { id: 'f1689', name: 'Burger King Veg Crunchy Taco', serving: '1 taco (105g)', calories: 336, protein: 3.6, carbs: 33.7, fat: 20.8, category: 'Fast Food' },
+        { id: 'f1690', name: 'Burger King Chicken Crunchy Taco', serving: '1 taco (135g)', calories: 264, protein: 5.1, carbs: 24.8, fat: 16.0, category: 'Fast Food' },
+        { id: 'f1691', name: 'Belgian Waffle with Chocolate', serving: '1 waffle (120g)', calories: 398, protein: 7.3, carbs: 56.2, fat: 16.0, category: 'Bakery & Desserts' },
+        { id: 'f1692', name: 'Yakult Original Probiotic Drink', serving: '1 bottle (65ml)', calories: 50, protein: 0.8, carbs: 11.5, fat: 0.1, category: 'Beverages' },
+        { id: 'f1693', name: 'Yakult Light Probiotic Drink', serving: '1 bottle (65ml)', calories: 24, protein: 0.8, carbs: 5.0, fat: 0.1, category: 'Beverages' },
+        { id: 'f1696', name: 'Britannia Winkin\' Cow Chocolate Milkshake', serving: '1 pack (185ml)', calories: 185, protein: 6.0, carbs: 28.0, fat: 5.4, category: 'Beverages' },
+        { id: 'f1697', name: 'Epigamia Origins Chocolate Milkshake', serving: '1 pack (180ml)', calories: 184, protein: 5.0, carbs: 28.5, fat: 5.6, category: 'Beverages' },
+        { id: 'f1699', name: 'Provilac Mango High Protein Milk', serving: '1 bottle (250ml)', calories: 189, protein: 25.0, carbs: 16.0, fat: 2.8, category: 'High Protein Foods' },
+        { id: 'f1704', name: 'Electral ORS Ready-to-Drink', serving: '1 pack (200ml)', calories: 11, protein: 0.0, carbs: 2.7, fat: 0.0, category: 'Beverages' },
+        { id: 'f1705', name: 'Alpino Super Oats (Chocolate)', serving: '1 scoop (40g)', calories: 189, protein: 10.0, carbs: 22.4, fat: 6.6, category: 'Alpino' },
+        { id: 'f1706', name: 'Alpino Super Oats (Unflavoured)', serving: '1 scoop (40g)', calories: 183, protein: 9.6, carbs: 23.0, fat: 5.8, category: 'Alpino' },
+        { id: 'f1707', name: 'Alpino Super Oats (Peanut Butter)', serving: '1 scoop (40g)', calories: 193, protein: 10.4, carbs: 21.6, fat: 7.2, category: 'Alpino' },
+        { id: 'f1708', name: 'Nutrabay Pure Plant Protein (Pea Isolate)', serving: '1 scoop (33g)', calories: 128, protein: 25.3, carbs: 2.3, fat: 1.9, category: 'Supplements' },
+        { id: 'f1709', name: 'Nutrabay Pure Whey Protein Concentrate', serving: '1 scoop (30g)', calories: 118, protein: 23.4, carbs: 2.1, fat: 1.8, category: 'Supplements' },
+        { id: 'f1710', name: 'Athena Protein Natural Greek Yogurt', serving: '1 cup (100g)', calories: 99, protein: 11.0, carbs: 4.8, fat: 4.0, category: 'Greek Yogurt' },
+        { id: 'f1711', name: 'Athena Protein Blueberry Greek Yogurt', serving: '1 cup (100g)', calories: 89, protein: 10.0, carbs: 4.9, fat: 3.3, category: 'Greek Yogurt' },
+        { id: 'f1712', name: 'Amul High Protein Chocolate Whey', serving: '1 sachet (34g)', calories: 134, protein: 25.0, carbs: 3.5, fat: 2.2, category: 'Supplements' },
+        { id: 'f1713', name: 'Egg White Scramble (5 Whites, Low Oil)', serving: '1 bowl (180g)', calories: 100, protein: 18.0, carbs: 1.5, fat: 2.5, category: 'Egg Dishes' },
+        { id: 'f1714', name: 'Egg White Scramble with Veggies (6 Whites)', serving: '1 bowl (230g)', calories: 133, protein: 22.0, carbs: 4.5, fat: 3.0, category: 'Egg Dishes' },
+        { id: 'f1715', name: 'Air-Fried Soya Chunks (50g Dry, Spiced)', serving: '1 bowl (130g)', calories: 192, protein: 26.0, carbs: 16.5, fat: 2.5, category: 'High Protein Foods' },
+        { id: 'f1716', name: 'Air-Fried Paneer Tikka (100g Paneer)', serving: '1 serving (120g)', calories: 256, protein: 18.0, carbs: 4.5, fat: 18.5, category: 'High Protein Foods' },
+        { id: 'f1717', name: 'Air-Fried Low-Fat Paneer Tikka (100g)', serving: '1 serving (120g)', calories: 188, protein: 21.0, carbs: 4.5, fat: 9.5, category: 'High Protein Foods' },
+        { id: 'f1718', name: 'Air-Fried Tandoori Chicken Breast', serving: '1 serving (150g)', calories: 208, protein: 36.0, carbs: 3.5, fat: 5.5, category: 'High Protein Foods' },
+        { id: 'f1719', name: 'Air-Fried Crispy Tofu Cubes', serving: '1 bowl (120g)', calories: 140, protein: 14.5, carbs: 3.5, fat: 7.5, category: 'High Protein Foods' },
+        { id: 'f1720', name: 'Soya Granules Bhurji (Low Oil)', serving: '1 bowl (150g)', calories: 184, protein: 22.0, carbs: 14.0, fat: 4.5, category: 'High Protein Foods' },
+        { id: 'f1721', name: 'Whey Protein Overnight Oats Bowl', serving: '1 bowl (280g)', calories: 330, protein: 30.0, carbs: 38.0, fat: 6.5, category: 'Oats & Cereals' },
+        { id: 'f1722', name: 'Boiled Chicken Breast (Shredded, Plain)', serving: '1 serving (150g)', calories: 216, protein: 44.0, carbs: 0.0, fat: 4.5, category: 'High Protein Foods' },
+        { id: 'f1723', name: 'High-Protein Greek Yogurt & Peanut Butter Bowl', serving: '1 bowl (170g)', calories: 228, protein: 19.0, carbs: 11.0, fat: 12.0, category: 'High Protein Foods' },
+        { id: 'f1724', name: 'Full Meat Chicken Shawarma Roll', serving: '1 roll (250g)', calories: 444, protein: 34.0, carbs: 32.0, fat: 20.0, category: 'Fast Food' },
+        { id: 'f1725', name: 'Regular Chicken Shawarma Roll', serving: '1 roll (220g)', calories: 394, protein: 22.0, carbs: 36.0, fat: 18.0, category: 'Fast Food' },
+        { id: 'f1726', name: 'Rumali Chicken Shawarma', serving: '1 roll (210g)', calories: 367, protein: 24.0, carbs: 34.0, fat: 15.0, category: 'Fast Food' },
+        { id: 'f1727', name: 'Paneer Tikka Roll', serving: '1 roll (210g)', calories: 374, protein: 15.0, carbs: 38.0, fat: 18.0, category: 'Fast Food' },
+        { id: 'f1728', name: 'Veg Frankie (Mumbai Style)', serving: '1 roll (190g)', calories: 302, protein: 6.5, carbs: 42.0, fat: 12.0, category: 'Street Food & Chaat' },
+        { id: 'f1729', name: 'Egg Chicken Roll', serving: '1 roll (240g)', calories: 427, protein: 26.0, carbs: 38.0, fat: 19.0, category: 'Fast Food' },
+        { id: 'f1730', name: 'Peri Peri Chicken Wrap', serving: '1 wrap (220g)', calories: 358, protein: 24.0, carbs: 34.0, fat: 14.0, category: 'Fast Food' },
+        { id: 'f1731', name: 'Paneer Frankie (Mumbai Style)', serving: '1 roll (210g)', calories: 360, protein: 14.0, carbs: 40.0, fat: 16.0, category: 'Street Food & Chaat' },
+        { id: 'f1732', name: 'Cheese Corn Frankie', serving: '1 roll (200g)', calories: 365, protein: 11.0, carbs: 42.0, fat: 17.0, category: 'Street Food & Chaat' },
+        { id: 'f1733', name: 'Schezwan Noodle Frankie', serving: '1 roll (220g)', calories: 356, protein: 7.5, carbs: 50.0, fat: 14.0, category: 'Street Food & Chaat' },
+        { id: 'f1734', name: 'Chicken Seekh Kebab Roll', serving: '1 roll (230g)', calories: 406, protein: 25.0, carbs: 36.0, fat: 18.0, category: 'Fast Food' },
+        { id: 'f1735', name: 'Tandoori Chicken Kathi Roll', serving: '1 roll (220g)', calories: 375, protein: 24.0, carbs: 36.0, fat: 15.0, category: 'Fast Food' },
+        { id: 'f1736', name: 'Soya Chaap Roll', serving: '1 roll (220g)', calories: 368, protein: 16.0, carbs: 40.0, fat: 16.0, category: 'Fast Food' },
+        { id: 'f1737', name: 'Double Chicken Shawarma Plate (No Pita)', serving: '1 plate (240g)', calories: 362, protein: 42.0, carbs: 8.0, fat: 18.0, category: 'High Protein Foods' },
+        { id: 'f1738', name: 'Mutton Kathi Roll', serving: '1 roll (230g)', calories: 425, protein: 23.0, carbs: 36.0, fat: 21.0, category: 'Fast Food' },
+        { id: 'f1739', name: 'Grilled Chicken Hummus Wrap', serving: '1 wrap (210g)', calories: 331, protein: 25.0, carbs: 33.0, fat: 11.0, category: 'Fast Food' },
+        { id: 'f1740', name: 'Egg Bhurji Roll (Whole Wheat)', serving: '1 roll (190g)', calories: 296, protein: 15.0, carbs: 32.0, fat: 12.0, category: 'Fast Food' },
+        { id: 'f1741', name: 'Crispy Veg Mayo Wrap', serving: '1 wrap (200g)', calories: 334, protein: 7.5, carbs: 40.0, fat: 16.0, category: 'Fast Food' },
+        { id: 'f1742', name: 'Mexican Paneer Burrito Bowl', serving: '1 bowl (380g)', calories: 494, protein: 20.0, carbs: 54.0, fat: 22.0, category: 'World Cuisines' },
+        { id: 'f1743', name: 'Chipotle Paneer Burrito', serving: '1 burrito (340g)', calories: 497, protein: 19.0, carbs: 58.0, fat: 21.0, category: 'World Cuisines' },
+        { id: 'f1744', name: 'High-Protein Paneer Power Bowl', serving: '1 bowl (350g)', calories: 424, protein: 28.0, carbs: 42.0, fat: 16.0, category: 'High Protein Foods' },
+        { id: 'f1745', name: 'Grilled Chicken Rice Bowl', serving: '1 bowl (360g)', calories: 426, protein: 36.0, carbs: 48.0, fat: 10.0, category: 'High Protein Foods' },
+        { id: 'f1746', name: 'Iced Latte (Toned Milk, No Sugar)', serving: '1 glass (250ml)', calories: 112, protein: 6.0, carbs: 9.5, fat: 5.5, category: 'Beverages' },
+        { id: 'f1747', name: 'Cold Coffee (No Sugar, Toned Milk)', serving: '1 glass (250ml)', calories: 120, protein: 6.5, carbs: 10.0, fat: 6.0, category: 'Beverages' },
+        { id: 'f1748', name: 'Black Americano (Hot / Iced)', serving: '1 cup (240ml)', calories: 3, protein: 0.3, carbs: 0.5, fat: 0.0, category: 'Beverages' },
+        { id: 'f1749', name: 'Peri Peri Grilled Chicken Bowl', serving: '1 bowl (360g)', calories: 432, protein: 35.0, carbs: 46.0, fat: 12.0, category: 'High Protein Foods' },
+        { id: 'f1750', name: 'Mexican Chicken Burrito Bowl', serving: '1 bowl (380g)', calories: 479, protein: 34.0, carbs: 52.0, fat: 15.0, category: 'World Cuisines' },
+        { id: 'f1751', name: 'Teriyaki Chicken Rice Bowl', serving: '1 bowl (360g)', calories: 438, protein: 32.0, carbs: 56.0, fat: 9.5, category: 'World Cuisines' },
+        { id: 'f1752', name: 'Soya Chunks Protein Rice Bowl', serving: '1 bowl (350g)', calories: 388, protein: 28.0, carbs: 52.0, fat: 7.5, category: 'High Protein Foods' },
+        { id: 'f1753', name: 'Rajma Chawal Power Bowl', serving: '1 bowl (350g)', calories: 358, protein: 13.0, carbs: 62.0, fat: 6.5, category: 'Indian Mains' },
+        { id: 'f1754', name: 'Mediterranean Falafel Quinoa Bowl', serving: '1 bowl (340g)', calories: 392, protein: 14.0, carbs: 48.0, fat: 16.0, category: 'World Cuisines' },
+        { id: 'f1755', name: 'Flat White (Whole Milk, No Sugar)', serving: '1 cup (180ml)', calories: 108, protein: 5.5, carbs: 8.0, fat: 6.0, category: 'Beverages' },
+        { id: 'f1756', name: 'Cortado (Espresso + Steamed Milk)', serving: '1 cup (120ml)', calories: 46, protein: 2.5, carbs: 3.5, fat: 2.5, category: 'Beverages' },
+        { id: 'f1757', name: 'Cold Brew with Splash of Milk (No Sugar)', serving: '1 glass (250ml)', calories: 30, protein: 1.5, carbs: 2.5, fat: 1.5, category: 'Beverages' },
+        { id: 'f1758', name: 'Iced Matcha Latte (Unsweetened)', serving: '1 glass (250ml)', calories: 118, protein: 6.5, carbs: 10.5, fat: 5.5, category: 'Beverages' },
+        { id: 'f1759', name: 'Cappuccino (No Sugar, Toned Milk)', serving: '1 cup (200ml)', calories: 90, protein: 5.0, carbs: 7.5, fat: 4.5, category: 'Beverages' },
+        { id: 'f1760', name: 'Tadka Dal (with 1 tsp Ghee)', serving: '1 katori (180g)', calories: 176, protein: 8.5, carbs: 21.0, fat: 6.5, category: 'Indian Mains' },
+        { id: 'f1761', name: 'Jeera Aloo (Home Style)', serving: '1 katori (150g)', calories: 171, protein: 3.0, carbs: 24.0, fat: 7.0, category: 'Indian Mains' },
+        { id: 'f1762', name: 'Bhindi Fry (Dry Okra Sabzi)', serving: '1 katori (120g)', calories: 120, protein: 2.5, carbs: 10.5, fat: 7.5, category: 'Indian Mains' },
+        { id: 'f1763', name: 'Palak Dal (Spinach Lentil Curry)', serving: '1 katori (180g)', calories: 140, protein: 8.0, carbs: 18.0, fat: 4.0, category: 'Indian Mains' },
+        { id: 'f1764', name: 'Moong Dal Chilla (1 pc)', serving: '1 chilla (75g)', calories: 114, protein: 6.5, carbs: 14.0, fat: 3.5, category: 'Breakfast' },
+        { id: 'f1765', name: 'Paneer Bhurji (Low Oil, Home Style)', serving: '1 katori (150g)', calories: 216, protein: 16.5, carbs: 6.0, fat: 14.0, category: 'Indian Mains' },
+        { id: 'f1766', name: 'Roasted Papad (Urad Dal)', serving: '1 papad (15g)', calories: 50, protein: 3.2, carbs: 8.5, fat: 0.4, category: 'Indian Mains' },
+        { id: 'f1767', name: 'Boondi Raita', serving: '1 katori (120g)', calories: 106, protein: 4.0, carbs: 10.0, fat: 5.5, category: 'Indian Mains' },
+        { id: 'f1768', name: 'Plain Raita (Spiced Curd)', serving: '1 katori (120g)', calories: 75, protein: 4.2, carbs: 6.0, fat: 3.8, category: 'Indian Mains' },
+        { id: 'f1769', name: 'Cucumber Mint Raita', serving: '1 katori (120g)', calories: 66, protein: 3.8, carbs: 5.5, fat: 3.2, category: 'Indian Mains' },
+        { id: 'f1770', name: 'Mix Veg Raita', serving: '1 katori (120g)', calories: 74, protein: 4.0, carbs: 6.5, fat: 3.5, category: 'Indian Mains' },
+        { id: 'f1771', name: 'Aloo Methi Sabzi', serving: '1 katori (150g)', calories: 152, protein: 3.5, carbs: 20.0, fat: 6.5, category: 'Indian Mains' },
+        { id: 'f1772', name: 'Gobhi Matar Sabzi', serving: '1 katori (150g)', calories: 126, protein: 4.0, carbs: 14.0, fat: 6.0, category: 'Indian Mains' },
+        { id: 'f1773', name: 'Lauki Chana Dal', serving: '1 katori (180g)', calories: 130, protein: 6.5, carbs: 17.0, fat: 4.0, category: 'Indian Mains' },
+        { id: 'f1774', name: 'Turai / Ridge Gourd Sabzi', serving: '1 katori (150g)', calories: 82, protein: 2.0, carbs: 8.5, fat: 4.5, category: 'Indian Mains' },
+        { id: 'f1775', name: 'Arhar / Toor Dal (Plain Boiled)', serving: '1 katori (180g)', calories: 126, protein: 8.0, carbs: 20.0, fat: 1.5, category: 'Indian Mains' },
+        { id: 'f1776', name: 'Masoor Dal Tadka', serving: '1 katori (180g)', calories: 152, protein: 8.5, carbs: 19.5, fat: 4.5, category: 'Indian Mains' },
+        { id: 'f1777', name: 'Green Moong Dal (Whole Sabut)', serving: '1 katori (180g)', calories: 152, protein: 9.0, carbs: 21.0, fat: 3.5, category: 'Indian Mains' },
+        { id: 'f1778', name: 'Kachumber Salad (Onion Tomato Cucumber)', serving: '1 bowl (120g)', calories: 37, protein: 1.5, carbs: 7.0, fat: 0.3, category: 'Vegetables' },
+        { id: 'f1779', name: 'Mixed Sprouts Salad (Lemon & Spices)', serving: '1 bowl (120g)', calories: 107, protein: 8.5, carbs: 16.0, fat: 1.0, category: 'High Protein Foods' },
+        { id: 'f1780', name: 'Mint Coriander Chutney (Green Chutney)', serving: '2 tbsp (30g)', calories: 17, protein: 0.8, carbs: 2.5, fat: 0.4, category: 'Sauces & Dips' },
+        { id: 'f1781', name: 'Diet Puffed Chips / Spiral Fryums', serving: '1 bowl (30g)', calories: 136, protein: 2.0, carbs: 22.0, fat: 4.5, category: 'Packaged Snacks' },
+        { id: 'f1782', name: 'Roasted Peanuts (Masala)', serving: '1 serving (30g)', calories: 185, protein: 7.2, carbs: 6.5, fat: 14.5, category: 'Nuts, Seeds & Dry Fruits' },
+        { id: 'f1783', name: 'Roasted Foxnuts / Makhana (Peri Peri)', serving: '1 bowl (25g)', calories: 103, protein: 2.4, carbs: 17.0, fat: 2.8, category: 'Packaged Snacks' },
+        { id: 'f1784', name: 'Roasted Foxnuts / Makhana (Cheese)', serving: '1 bowl (25g)', calories: 106, protein: 2.6, carbs: 16.8, fat: 3.2, category: 'Packaged Snacks' },
+        { id: 'f1785', name: 'Rice Cakes (1 pc, Plain Brown Rice)', serving: '1 cake (9g)', calories: 35, protein: 0.7, carbs: 7.3, fat: 0.3, category: 'Packaged Snacks' },
+        { id: 'f1786', name: 'Protein Pancakes (2 pcs, Homemade)', serving: '2 pancakes (120g)', calories: 226, protein: 18.0, carbs: 26.0, fat: 5.5, category: 'Breakfast' },
+        { id: 'f1787', name: 'Dark Chocolate Rice Cake (1 pc)', serving: '1 cake (16g)', calories: 74, protein: 1.1, carbs: 11.2, fat: 2.8, category: 'Packaged Snacks' },
+        { id: 'f1788', name: 'Rice Cake with Peanut Butter (1 pc)', serving: '1 pc (24g)', calories: 130, protein: 4.5, carbs: 10.5, fat: 7.8, category: 'High Protein Foods' },
+        { id: 'f1789', name: 'Plain Puffed Rice / Murmura', serving: '1 bowl (25g)', calories: 96, protein: 1.8, carbs: 21.5, fat: 0.3, category: 'Packaged Snacks' },
+        { id: 'f1790', name: 'Masala Murmura (Jhal Muri Style)', serving: '1 bowl (35g)', calories: 140, protein: 3.2, carbs: 24.0, fat: 3.5, category: 'Street Food & Chaat' },
+        { id: 'f1791', name: 'Diet Poha Chiwda (Roasted)', serving: '1 bowl (30g)', calories: 129, protein: 2.8, carbs: 21.0, fat: 3.8, category: 'Namkeen & Bhujia' },
+        { id: 'f1792', name: 'Plain Khakhra (1 pc)', serving: '1 pc (20g)', calories: 90, protein: 2.2, carbs: 13.0, fat: 3.2, category: 'Namkeen & Bhujia' },
+        { id: 'f1793', name: 'Methi Khakhra (1 pc)', serving: '1 pc (20g)', calories: 90, protein: 2.3, carbs: 12.8, fat: 3.3, category: 'Namkeen & Bhujia' },
+        { id: 'f1794', name: 'Roasted Chana Jor Garam', serving: '1 serving (30g)', calories: 116, protein: 5.5, carbs: 18.5, fat: 2.2, category: 'Namkeen & Bhujia' },
+        { id: 'f1795', name: 'Roasted Soy Nuts (Salted)', serving: '1 serving (30g)', calories: 138, protein: 12.0, carbs: 9.0, fat: 6.0, category: 'High Protein Foods' },
+        { id: 'f1796', name: 'Baked Jowar Puffs (Masala)', serving: '1 pack (30g)', calories: 130, protein: 2.6, carbs: 20.5, fat: 4.2, category: 'Packaged Snacks' },
+        { id: 'f1797', name: 'Baked Ragi Chips', serving: '1 serving (30g)', calories: 133, protein: 2.4, carbs: 19.5, fat: 5.0, category: 'Chips & Crisps' },
+        { id: 'f1798', name: 'Alpino Natural Peanut Butter Smooth (Unsweetened)', serving: '2 tbsp (32g)', calories: 203, protein: 9.6, carbs: 5.8, fat: 15.7, category: 'Alpino' },
+        { id: 'f1799', name: 'Alpino Natural Peanut Butter Crunch (Unsweetened)', serving: '2 tbsp (32g)', calories: 203, protein: 9.6, carbs: 5.8, fat: 15.7, category: 'Alpino' },
+        { id: 'f1800', name: 'Alpino Classic Peanut Butter Smooth', serving: '2 tbsp (32g)', calories: 204, protein: 7.7, carbs: 6.7, fat: 16.3, category: 'Alpino' },
+        { id: 'f1801', name: 'Alpino Classic Peanut Butter Crunch', serving: '2 tbsp (32g)', calories: 204, protein: 7.7, carbs: 6.7, fat: 16.3, category: 'Alpino' },
+        { id: 'f1802', name: 'Alpino Chocolate Peanut Butter Smooth', serving: '2 tbsp (32g)', calories: 189, protein: 8.3, carbs: 5.1, fat: 15.0, category: 'Alpino' },
+        { id: 'f1803', name: 'Alpino Chocolate Peanut Butter Crunch', serving: '2 tbsp (32g)', calories: 189, protein: 8.3, carbs: 5.1, fat: 15.0, category: 'Alpino' },
+        { id: 'f1804', name: 'Alpino High Protein Peanut Butter Smooth (Natural)', serving: '2 tbsp (32g)', calories: 194, protein: 10.2, carbs: 5.8, fat: 14.4, category: 'Alpino' },
+        { id: 'f1805', name: 'Alpino High Protein Peanut Butter Crunch (Natural)', serving: '2 tbsp (32g)', calories: 194, protein: 10.2, carbs: 5.8, fat: 14.4, category: 'Alpino' },
+        { id: 'f1806', name: 'Alpino High Protein Dark Chocolate Peanut Butter Smooth', serving: '2 tbsp (32g)', calories: 194, protein: 10.0, carbs: 7.0, fat: 14.0, category: 'Alpino' },
+        { id: 'f1807', name: 'Alpino High Protein Dark Chocolate Peanut Butter Crunch', serving: '2 tbsp (32g)', calories: 194, protein: 10.2, carbs: 7.2, fat: 13.8, category: 'Alpino' },
+        { id: 'f1808', name: 'Alpino High Protein Dark Chocolate Peanut Butter Crisp', serving: '2 tbsp (32g)', calories: 193, protein: 10.2, carbs: 8.0, fat: 13.4, category: 'Alpino' },
+        { id: 'f1809', name: 'Alpino Organic Natural Peanut Butter Smooth', serving: '2 tbsp (32g)', calories: 203, protein: 9.6, carbs: 5.8, fat: 15.7, category: 'Alpino' },
+        { id: 'f1810', name: 'Alpino Organic Natural Peanut Butter Crunch', serving: '2 tbsp (32g)', calories: 203, protein: 9.6, carbs: 5.8, fat: 15.7, category: 'Alpino' },
+        { id: 'f1811', name: 'Alpino Coconut Peanut Butter', serving: '2 tbsp (32g)', calories: 206, protein: 7.5, carbs: 7.0, fat: 16.5, category: 'Alpino' },
+        { id: 'f1812', name: 'Alpino Honey Peanut Butter', serving: '2 tbsp (32g)', calories: 200, protein: 7.7, carbs: 8.5, fat: 15.0, category: 'Alpino' },
+        { id: 'f1813', name: 'Alpino KSM-66 Ashwagandha Peanut Butter', serving: '2 tbsp (32g)', calories: 200, protein: 9.6, carbs: 6.2, fat: 15.2, category: 'Alpino' },
+        { id: 'f1814', name: 'Alpino Roasted Almond Butter (Creamy)', serving: '2 tbsp (32g)', calories: 208, protein: 6.7, carbs: 5.8, fat: 17.6, category: 'Alpino' },
+        { id: 'f1815', name: 'Alpino Roasted Almond Butter (Crunchy)', serving: '2 tbsp (32g)', calories: 208, protein: 6.7, carbs: 5.8, fat: 17.6, category: 'Alpino' },
+        { id: 'f1816', name: 'Alpino High Protein Oats Dark Chocolate (27g/100g)', serving: '1 scoop (40g)', calories: 175, protein: 10.8, carbs: 21.2, fat: 5.2, category: 'Alpino' },
+        { id: 'f1817', name: 'Alpino High Protein Oats Classic Coffee', serving: '1 scoop (40g)', calories: 177, protein: 10.4, carbs: 21.6, fat: 5.4, category: 'Alpino' },
+        { id: 'f1818', name: 'Alpino High Protein Oats Korean Fire (Savoury)', serving: '1 pack (40g)', calories: 165, protein: 8.8, carbs: 23.0, fat: 4.2, category: 'Alpino' },
+        { id: 'f1819', name: 'Alpino High Protein Muesli Dark Chocolate', serving: '1 bowl (40g)', calories: 167, protein: 9.6, carbs: 23.5, fat: 3.8, category: 'Alpino' },
+        { id: 'f1820', name: 'Alpino High Protein Muesli Cold Coffee', serving: '1 bowl (40g)', calories: 166, protein: 9.6, carbs: 23.8, fat: 3.6, category: 'Alpino' },
+        { id: 'f1821', name: 'Alpino High Protein Super Muesli Fruit & Nuts', serving: '1 bowl (40g)', calories: 158, protein: 6.4, carbs: 28.0, fat: 2.3, category: 'Alpino' },
+        { id: 'f1822', name: 'Alpino Super Muesli Fruit, Nuts & Seeds (Berry Crunch)', serving: '1 bowl (40g)', calories: 160, protein: 6.0, carbs: 27.6, fat: 2.8, category: 'Alpino' },
+        { id: 'f1823', name: 'Alpino Zero Added Sugar Diet Muesli Nut & Berries', serving: '1 bowl (40g)', calories: 153, protein: 5.6, carbs: 26.8, fat: 2.6, category: 'Alpino' },
+        { id: 'f1824', name: 'Alpino Supernatural Peanut Protein Powder (Dark Chocolate)', serving: '1 scoop (36g)', calories: 146, protein: 24.4, carbs: 5.8, fat: 2.8, category: 'Alpino' },
+        { id: 'f1825', name: 'Alpino Supernatural Peanut Protein Powder (Cold Coffee)', serving: '1 scoop (37g)', calories: 148, protein: 24.8, carbs: 6.0, fat: 2.8, category: 'Alpino' },
+        { id: 'f1826', name: 'Alpino Supernatural Peanut Protein Powder (Thandai Fusion)', serving: '1 scoop (37g)', calories: 152, protein: 26.1, carbs: 5.4, fat: 2.9, category: 'Alpino' },
+        { id: 'f1827', name: 'Alpino Super Bar Chocolate (10g Protein)', serving: '1 bar (40g)', calories: 150, protein: 10.0, carbs: 18.0, fat: 4.2, category: 'Alpino' },
+        { id: 'f1828', name: 'Alpino Super Bar Coffee (10g Protein)', serving: '1 bar (40g)', calories: 150, protein: 10.0, carbs: 18.0, fat: 4.2, category: 'Alpino' },
+        { id: 'f1829', name: 'Alpino Super Bar Cookies n\' Cream (10g Protein)', serving: '1 bar (40g)', calories: 151, protein: 10.0, carbs: 18.2, fat: 4.2, category: 'Alpino' },
       ];
 
       function formatDateKey(date) {
@@ -3014,7 +3292,8 @@
           protein: 140,
           carbs: 225,
           fat: 65,
-          water: 8
+          water: 8,
+          steps: 8000
         },
         days: {}
       };
@@ -3142,9 +3421,19 @@
 
       function getDayData(dateKey) {
         if (!state.days[dateKey]) {
-          state.days[dateKey] = { entries: [], water: 0 };
+          state.days[dateKey] = { entries: [], water: 0, steps: 0 };
+        } else if (typeof state.days[dateKey].steps !== 'number' || Number.isNaN(state.days[dateKey].steps)) {
+          state.days[dateKey].steps = Math.max(0, parseInt(state.days[dateKey].steps, 10) || 0);
         }
         return state.days[dateKey];
+      }
+
+      function formatCompactSteps(steps) {
+        const n = Math.max(0, Math.round(Number(steps) || 0));
+        if (n >= 1000) {
+          return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        }
+        return String(n);
       }
 
       function getDayTotals(dateKey) {
@@ -3286,6 +3575,34 @@
             class="h-2.5 rounded-full transition ${filled ? 'bg-zinc-100' : 'bg-zinc-700 hover:bg-zinc-600'}"></button>`;
         }
         dotsContainer.innerHTML = dotsHtml;
+
+        // Daily Steps summary
+        const stepGoal = Math.max(1, Number(goals.steps) || 8000);
+        const stepsCount = Math.max(0, Math.round(Number(day.steps) || 0));
+        const stepsPct = Math.round((stepsCount / stepGoal) * 100);
+        const stepsCountEl = document.getElementById('stepsCountText');
+        const stepsGoalEl = document.getElementById('stepsGoalText');
+        const stepsBadgeEl = document.getElementById('stepsPercentBadge');
+        const stepsBarEl = document.getElementById('stepsBar');
+        const stepsRemEl = document.getElementById('stepsRemainingText');
+        const stepsProgEl = document.getElementById('stepsProgressLabel');
+        const stepsInputEl = document.getElementById('stepsInput');
+
+        if (stepsCountEl) stepsCountEl.textContent = stepsCount.toLocaleString();
+        if (stepsGoalEl) stepsGoalEl.textContent = stepGoal.toLocaleString();
+        if (stepsBadgeEl) stepsBadgeEl.textContent = `${stepsPct}% of goal`;
+        if (stepsBarEl) stepsBarEl.style.width = `${Math.min(100, (stepsCount / stepGoal) * 100)}%`;
+        if (stepsProgEl) stepsProgEl.textContent = `${stepsCount.toLocaleString()} / ${stepGoal.toLocaleString()} steps`;
+        if (stepsRemEl) {
+          if (stepsCount >= stepGoal) {
+            stepsRemEl.textContent = `Daily step goal reached (+${(stepsCount - stepGoal).toLocaleString()} extra)`;
+          } else {
+            stepsRemEl.textContent = `${(stepGoal - stepsCount).toLocaleString()} steps to reach daily goal`;
+          }
+        }
+        if (stepsInputEl && document.activeElement !== stepsInputEl) {
+          stepsInputEl.value = stepsCount > 0 ? stepsCount : '';
+        }
       }
 
       // Render Meal Log
@@ -3380,11 +3697,11 @@
         const q = (document.getElementById('miniQuickSearch')?.value || '').trim().toLowerCase();
         let picks;
         if (q) {
-          picks = FOOD_LIBRARY.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)).slice(0, 16);
+          picks = FOOD_LIBRARY.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)).slice(0, 24);
         } else {
           const favFoods = (state.favorites || []).map(id => FOOD_LIBRARY.find(f => f.id === id)).filter(Boolean);
           const rest = FOOD_LIBRARY.filter(f => !isFavorite(f.id));
-          picks = [...favFoods, ...rest].slice(0, 12);
+          picks = [...favFoods, ...rest].slice(0, 20);
         }
         const container = document.getElementById('miniQuickPicks');
         if (picks.length === 0) {
@@ -3927,12 +4244,34 @@
         updateFormPreview();
       }
 
+      let calendarViewMode = 'both'; // 'both' | 'calories' | 'steps'
+
+      function updateCalendarViewButtons() {
+        document.querySelectorAll('#calViewSwitch [data-cal-view]').forEach(btn => {
+          const active = btn.dataset.calView === calendarViewMode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'cal-view-btn py-1.5 rounded-lg transition bg-zinc-100 text-zinc-950'
+            : 'cal-view-btn py-1.5 rounded-lg transition text-zinc-400 hover:text-white';
+        });
+      }
+
       function renderCalendar() {
+        updateCalendarViewButtons();
         const year = calendarViewDate.getFullYear();
         const month = calendarViewDate.getMonth();
         document.getElementById('calMonthTitle').textContent = calendarViewDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
         const targetCal = Math.max(1, Number(state.goals.calories) || 1950);
-        document.getElementById('calTargetNote').textContent = `Goal: ${targetCal.toLocaleString()} kcal`;
+        const targetSteps = Math.max(1, Number(state.goals.steps) || 8000);
+
+        const targetNoteEl = document.getElementById('calTargetNote');
+        if (calendarViewMode === 'steps') {
+          targetNoteEl.textContent = `Goal: ${targetSteps.toLocaleString()} steps`;
+        } else if (calendarViewMode === 'calories') {
+          targetNoteEl.textContent = `Goal: ${targetCal.toLocaleString()} kcal`;
+        } else {
+          targetNoteEl.textContent = `Goal: ${targetCal.toLocaleString()} kcal · ${targetSteps.toLocaleString()} steps`;
+        }
 
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -3943,8 +4282,9 @@
           cells += '<div></div>';
         }
 
-        let greenCount = 0;
-        let redCount = 0;
+        let primaryCount = 0;
+        let secondaryCount = 0;
+        let stepsHitCount = 0;
 
         for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
           const d = new Date(year, month, dayNum);
@@ -3952,38 +4292,88 @@
           const dayData = state.days[key];
           const hasLogs = dayData && Array.isArray(dayData.entries) && dayData.entries.length > 0;
           const cal = hasLogs ? Math.round(getDayTotals(key).calories) : 0;
+          const steps = dayData ? Math.max(0, Math.round(Number(dayData.steps) || 0)) : 0;
+          const hasSteps = steps > 0;
+
+          if (hasSteps && steps >= targetSteps) stepsHitCount++;
 
           let colorCls = 'bg-zinc-950 text-zinc-200 border-zinc-800/80 hover:bg-zinc-700';
-          let subText = '';
-          if (hasLogs) {
-            if (cal <= targetCal) {
-              greenCount++;
-              colorCls = 'bg-zinc-100 text-zinc-950 border-zinc-100 hover:bg-white';
-            } else {
-              redCount++;
-              colorCls = 'bg-zinc-800 text-zinc-200 border-dashed border-zinc-400 hover:bg-zinc-700';
+          let isHighContrastTile = false;
+          let subHtml = '';
+
+          if (calendarViewMode === 'steps') {
+            if (hasSteps) {
+              if (steps >= targetSteps) {
+                primaryCount++;
+                isHighContrastTile = true;
+                colorCls = 'bg-zinc-100 text-zinc-950 border-zinc-100 hover:bg-white';
+              } else {
+                secondaryCount++;
+                colorCls = 'bg-zinc-800 text-zinc-200 border-dashed border-zinc-400 hover:bg-zinc-700';
+              }
+              subHtml = `<span class="text-[9px] font-semibold opacity-85 leading-none mt-0.5">${steps.toLocaleString()}</span>`;
             }
-            subText = `<span class="text-[9px] font-semibold opacity-80 leading-none mt-0.5">${cal}</span>`;
+          } else if (calendarViewMode === 'calories') {
+            if (hasLogs) {
+              if (cal <= targetCal) {
+                primaryCount++;
+                isHighContrastTile = true;
+                colorCls = 'bg-zinc-100 text-zinc-950 border-zinc-100 hover:bg-white';
+              } else {
+                secondaryCount++;
+                colorCls = 'bg-zinc-800 text-zinc-200 border-dashed border-zinc-400 hover:bg-zinc-700';
+              }
+              subHtml = `<span class="text-[9px] font-semibold opacity-85 leading-none mt-0.5">${cal}</span>`;
+            }
+          } else {
+            // 'both' mode
+            if (hasLogs) {
+              if (cal <= targetCal) {
+                primaryCount++;
+                isHighContrastTile = true;
+                colorCls = 'bg-zinc-100 text-zinc-950 border-zinc-100 hover:bg-white';
+              } else {
+                secondaryCount++;
+                colorCls = 'bg-zinc-800 text-zinc-200 border-dashed border-zinc-400 hover:bg-zinc-700';
+              }
+            } else if (hasSteps) {
+              colorCls = steps >= targetSteps
+                ? 'bg-zinc-800 text-zinc-50 border-zinc-400 hover:bg-zinc-700'
+                : 'bg-zinc-900 text-zinc-200 border-zinc-700 hover:bg-zinc-800';
+            }
+            if (hasLogs) {
+              subHtml += `<span class="text-[9px] font-semibold opacity-90 leading-tight">${cal}</span>`;
+            }
+            if (hasSteps) {
+              subHtml += `<span class="text-[8.5px] font-medium opacity-75 leading-tight">${formatCompactSteps(steps)}</span>`;
+            }
           }
 
           const isSelected = key === state.selectedDate;
           const isToday = key === todayKey;
           const ringCls = isSelected ? 'ring-2 ring-zinc-100 ring-offset-1 ring-offset-zinc-950' : '';
-          const todayDot = isToday ? `<span class="w-1.5 h-1.5 rounded-full ${hasLogs && cal <= targetCal ? 'bg-zinc-950' : 'bg-white'} absolute top-1 right-1"></span>` : '';
+          const todayDot = isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isHighContrastTile ? 'bg-zinc-950' : 'bg-white'} absolute top-1 right-1"></span>` : '';
+          const heightCls = calendarViewMode === 'both' ? 'min-h-[3.75rem] py-1' : 'h-12';
+          const tooltip = `${key} — ${hasLogs ? `${cal.toLocaleString()} kcal` : 'No food'} · ${hasSteps ? `${steps.toLocaleString()} steps` : '0 steps'}`;
 
           cells += `
-            <button type="button" data-cal-date="${key}" title="${key}${hasLogs ? ` — ${cal} kcal` : ' — No logs'}"
-              class="relative h-12 rounded-xl border text-xs font-bold flex flex-col items-center justify-center transition ${colorCls} ${ringCls}">
+            <button type="button" data-cal-date="${key}" title="${tooltip}"
+              class="relative ${heightCls} rounded-xl border text-xs font-bold flex flex-col items-center justify-center transition ${colorCls} ${ringCls}">
               ${todayDot}
-              <span>${dayNum}</span>
-              ${subText}
+              <span class="leading-tight">${dayNum}</span>
+              ${subHtml}
             </button>
           `;
         }
 
         grid.innerHTML = cells;
-        document.getElementById('calGreenCount').textContent = greenCount;
-        document.getElementById('calRedCount').textContent = redCount;
+        document.getElementById('calPrimaryLabel').textContent = calendarViewMode === 'steps' ? 'Step goal hit' : 'Within target';
+        document.getElementById('calSecondaryLabel').textContent = calendarViewMode === 'steps' ? 'Under target' : 'Over target';
+        document.getElementById('calGreenCount').textContent = primaryCount;
+        document.getElementById('calRedCount').textContent = secondaryCount;
+        document.getElementById('calStepsHitCount').textContent = stepsHitCount;
+        const stepsHitLegend = document.getElementById('calStepsHitLegend');
+        if (stepsHitLegend) stepsHitLegend.classList.toggle('hidden', calendarViewMode !== 'both');
       }
 
       function openCalendarModal() {
@@ -4119,6 +4509,13 @@
         resetFoodForm();
         renderAll();
       });
+      document.getElementById('calViewSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cal-view]');
+        if (!btn) return;
+        calendarViewMode = btn.dataset.calView;
+        renderCalendar();
+      });
+
       document.getElementById('calendarGrid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-cal-date]');
         if (!btn) return;
@@ -5407,6 +5804,7 @@
       document.getElementById('backupJsonBtn').addEventListener('click', () => {
         try {
           const payload = {
+            theme: state.theme,
             goals: state.goals,
             days: state.days,
             favorites: Array.isArray(state.favorites) ? state.favorites : [],
@@ -5451,7 +5849,13 @@
         if (!pendingRestorePayload) return;
         const parsed = pendingRestorePayload;
         state.goals = { ...defaultState.goals, ...(parsed.goals && typeof parsed.goals === 'object' ? parsed.goals : {}) };
-        state.days = parsed.days && typeof parsed.days === 'object' && !Array.isArray(parsed.days) ? parsed.days : {};
+        const restoredDays = parsed.days && typeof parsed.days === 'object' && !Array.isArray(parsed.days) ? parsed.days : {};
+        Object.keys(restoredDays).forEach(k => {
+          if (restoredDays[k] && typeof restoredDays[k] === 'object') {
+            restoredDays[k].steps = Math.max(0, parseInt(restoredDays[k].steps, 10) || 0);
+          }
+        });
+        state.days = restoredDays;
         state.favorites = Array.isArray(parsed.favorites) ? parsed.favorites : [];
         state.recipes = Array.isArray(parsed.recipes) ? parsed.recipes : [];
         state.customFoods = Array.isArray(parsed.customFoods) ? parsed.customFoods : [];
@@ -5508,6 +5912,83 @@
         reader.readAsText(file);
       });
 
+      // Daily Steps Controls
+      function saveDailySteps(showFeedback = false) {
+        const inputEl = document.getElementById('stepsInput');
+        if (!inputEl) return;
+        const raw = inputEl.value.trim();
+        const val = raw === '' ? 0 : Math.max(0, Math.min(200000, parseInt(raw, 10) || 0));
+        const day = getDayData(state.selectedDate);
+        day.steps = val;
+        saveState();
+        renderSummary();
+        const calModal = document.getElementById('calendarModal');
+        if (calModal && !calModal.classList.contains('hidden')) {
+          renderCalendar();
+        }
+        if (showFeedback) {
+          showToast(`Saved ${val.toLocaleString()} steps for ${formatFriendlyDate(state.selectedDate)}`);
+        }
+      }
+
+      document.getElementById('stepsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveDailySteps(true);
+      });
+
+      document.getElementById('stepsInput').addEventListener('change', () => {
+        saveDailySteps(false);
+      });
+
+      // Inline Daily Step Goal Editor
+      function toggleStepsGoalEditor(forceOpen) {
+        const formEl = document.getElementById('stepsGoalEditForm');
+        const btnEl = document.getElementById('editStepsGoalBtn');
+        const inputEl = document.getElementById('inlineStepsGoalInput');
+        if (!formEl || !btnEl || !inputEl) return;
+        const willOpen = typeof forceOpen === 'boolean' ? forceOpen : formEl.classList.contains('hidden');
+        if (willOpen) {
+          inputEl.value = state.goals.steps || 8000;
+          formEl.classList.remove('hidden');
+          btnEl.setAttribute('aria-expanded', 'true');
+          inputEl.focus();
+          inputEl.select();
+        } else {
+          formEl.classList.add('hidden');
+          btnEl.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      document.getElementById('editStepsGoalBtn').addEventListener('click', () => {
+        toggleStepsGoalEditor();
+      });
+
+      document.getElementById('cancelStepsGoalBtn').addEventListener('click', () => {
+        toggleStepsGoalEditor(false);
+      });
+
+      document.getElementById('stepsGoalEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputEl = document.getElementById('inlineStepsGoalInput');
+        const parsed = parseInt(inputEl.value, 10);
+        if (Number.isNaN(parsed) || parsed < 500 || parsed > 100000) {
+          showToast('Enter a step goal between 500 and 100,000', 'rose');
+          inputEl.focus();
+          return;
+        }
+        state.goals.steps = parsed;
+        saveState();
+        const modalGoalInput = document.getElementById('goalStepsInput');
+        if (modalGoalInput) modalGoalInput.value = parsed;
+        renderSummary();
+        const calModal = document.getElementById('calendarModal');
+        if (calModal && !calModal.classList.contains('hidden')) {
+          renderCalendar();
+        }
+        toggleStepsGoalEditor(false);
+        showToast(`Daily step goal updated to ${parsed.toLocaleString()} steps`);
+      });
+
       // Water Controls
       document.getElementById('waterPlusBtn').addEventListener('click', () => {
         const day = getDayData(state.selectedDate);
@@ -5541,6 +6022,7 @@
         document.getElementById('goalCarbsInput').value = state.goals.carbs;
         document.getElementById('goalFatInput').value = state.goals.fat;
         document.getElementById('goalWaterInput').value = state.goals.water;
+        document.getElementById('goalStepsInput').value = state.goals.steps || 8000;
         goalsModal.classList.remove('hidden');
         goalsModal.classList.add('flex');
       }
@@ -5558,11 +6040,12 @@
       document.getElementById('goalsForm').addEventListener('submit', (e) => {
         e.preventDefault();
         state.goals = {
-          calories: Math.max(800, parseInt(document.getElementById('goalCaloriesInput').value, 10) || 2000),
-          protein: Math.max(10, parseInt(document.getElementById('goalProteinInput').value, 10) || 130),
+          calories: Math.max(800, parseInt(document.getElementById('goalCaloriesInput').value, 10) || 1950),
+          protein: Math.max(10, parseInt(document.getElementById('goalProteinInput').value, 10) || 140),
           carbs: Math.max(10, parseInt(document.getElementById('goalCarbsInput').value, 10) || 225),
           fat: Math.max(10, parseInt(document.getElementById('goalFatInput').value, 10) || 65),
-          water: Math.max(1, parseInt(document.getElementById('goalWaterInput').value, 10) || 8)
+          water: Math.max(1, parseInt(document.getElementById('goalWaterInput').value, 10) || 8),
+          steps: Math.max(500, parseInt(document.getElementById('goalStepsInput').value, 10) || 8000)
         };
         saveState();
         renderAll();
@@ -5611,7 +6094,7 @@
         }
       });
       document.getElementById('confirmClearBtn').addEventListener('click', () => {
-        state.days[state.selectedDate] = { entries: [], water: 0 };
+        state.days[state.selectedDate] = { entries: [], water: 0, steps: 0 };
         saveState();
         confirmModal.classList.add('hidden');
         confirmModal.classList.remove('flex');
