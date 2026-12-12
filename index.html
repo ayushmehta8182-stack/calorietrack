@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalorieTrack — Daily Calorie &amp; Macro Tracker</title>
+  <title>CalorieTrack - Daily Calorie &amp; Macro Tracker</title>
   <meta id="themeColorMeta" name="theme-color" content="#09090b" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CalorieTrack" />
-    <link id="appIconLink" rel="icon" type="image/png" href="icon.png" />
-  <link id="appleIconLink" rel="apple-touch-icon" href="icon.png" />
-    <link rel="manifest" href="manifest.json" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="appIconLink" rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="./icons/icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./vendor/tailwind.css" />
+  <script src="./vendor/chart.umd.min.js"></script>
+  <script src="./vendor/lucide.min.js"></script>
+  <script src="./vendor/html5-qrcode.min.js"></script>
   <style>
     :root {
       font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -147,8 +147,8 @@
 <body class="min-h-screen overflow-x-hidden">
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+      <div class="order-1 flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="flame" class="w-5 h-5"></i>
         </div>
@@ -158,47 +158,67 @@
         </div>
       </div>
 
-      <!-- Date Navigator -->
-      <div class="flex items-center gap-1 sm:gap-1.5 bg-zinc-800 rounded-xl p-1">
-        <button id="prevDayBtn" type="button" aria-label="Previous day"
-          class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-800 hover:text-white transition">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i>
-        </button>
-        <button id="datePicker" type="button" aria-label="Open calendar"
-          class="inline-flex items-center gap-1.5 bg-transparent hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-100 px-2.5 py-1 rounded-lg transition cursor-pointer">
-          <i data-lucide="calendar" class="w-3.5 h-3.5 text-zinc-100 shrink-0"></i>
-          <span id="datePickerText">Today</span>
-        </button>
-        <button id="nextDayBtn" type="button" aria-label="Next day"
-          class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-800 hover:text-white transition">
-          <i data-lucide="chevron-right" class="w-4 h-4"></i>
-        </button>
-        <button id="todayBtn" type="button"
-          class="hidden md:inline-flex text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 hover:text-white shadow-sm transition">
-          Today
-        </button>
-      </div>
-
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="order-2 sm:order-3 flex items-center gap-2 shrink-0">
         <button id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle Light / Dark Mode"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
+          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
           <i id="themeToggleIcon" data-lucide="sun" class="w-4 h-4"></i>
           <span id="themeToggleLabel" class="hidden sm:inline">Light</span>
         </button>
-        <button id="openShortcutBtn" type="button" title="Add Home Screen Shortcut"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
+        <button id="openShortcutBtn" type="button" aria-label="Add Home Screen Shortcut" title="Add Home Screen Shortcut"
+          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
           <i data-lucide="smartphone" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Add Shortcut</span>
         </button>
-        <button id="openGoalsBtn" type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
+        <button id="openGoalsBtn" type="button" aria-label="Goals and Settings" title="Goals and Settings"
+          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Goals</span>
         </button>
       </div>
+
+      <!-- Date Navigator -->
+      <div class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 bg-zinc-800 rounded-xl p-1">
+        <button id="prevDayBtn" type="button" aria-label="Previous day"
+          class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-700 hover:text-white transition shrink-0">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button id="datePicker" type="button" aria-label="Open calendar"
+          class="inline-flex items-center justify-center gap-1.5 bg-transparent hover:bg-zinc-700 text-xs sm:text-sm font-semibold text-zinc-100 px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap shrink-0">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-zinc-100 shrink-0"></i>
+          <span id="datePickerText" class="whitespace-nowrap">Today</span>
+        </button>
+        <button id="nextDayBtn" type="button" aria-label="Next day"
+          class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-700 hover:text-white transition shrink-0">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <button id="todayBtn" type="button"
+          class="hidden md:inline-flex text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 hover:text-white shadow-sm transition whitespace-nowrap shrink-0">
+          Today
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- Save Failure Warning Banner -->
+  <div id="saveWarningBanner" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-4">
+    <div class="rounded-2xl border border-rose-500/40 bg-rose-950/60 text-rose-100 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400 shrink-0"></i>
+        <p id="saveWarningText" class="text-xs sm:text-sm font-medium">Could not save changes to device storage. Download a Backup JSON now so you do not lose your log.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="saveWarningBackupBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 text-zinc-950 hover:bg-white transition">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i>Backup JSON
+        </button>
+        <button id="dismissSaveWarningBtn" type="button" aria-label="Dismiss warning"
+          class="p-1.5 rounded-lg text-rose-200 hover:bg-rose-900/60 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -364,6 +384,12 @@
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Clear Day
             </button>
           </div>
+          <div id="backupStatusRow" class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+            <span id="lastBackupText">Last backup: Never</span>
+            <button id="backupReminderBtn" type="button" class="hidden font-semibold text-amber-400 hover:underline">
+              Over 7 days old - Backup JSON
+            </button>
+          </div>
         </div>
       </div>
 
@@ -468,6 +494,10 @@
         <button id="newRecipeTopBtn" type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
           <i data-lucide="chef-hat" class="w-4 h-4"></i>+ New Recipe
+        </button>
+        <button id="openPasteRecipeBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-100 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
+          <i data-lucide="clipboard-paste" class="w-4 h-4"></i>Paste Recipe
         </button>
         <button id="scrollAddBtn" type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
@@ -950,6 +980,127 @@
           <button id="calculateTdeeBtn" type="button"
             class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-50 border border-zinc-700 text-xs font-bold transition">
             Calculate &amp; Fill Recommended Targets
+          </button>
+        </div>
+
+        <!-- Device-Only USDA API Key Settings -->
+        <div class="pt-4 border-t border-zinc-800 space-y-2.5">
+          <div>
+            <h4 class="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-3.5 h-3.5 text-zinc-300"></i>USDA Food Search API Key (Optional)
+            </h4>
+            <p class="text-[11px] text-zinc-400 mt-0.5">
+              Stored only on this device (never included in JSON backups). Add your free key from
+              <a href="https://fdc.nal.usda.gov/api-key-signup.html" target="_blank" rel="noopener noreferrer" class="underline text-zinc-200 hover:text-white">fdc.nal.usda.gov</a>
+              if the shared DEMO_KEY limit is reached.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="usdaApiKeyInput" type="password" autocomplete="off" placeholder="Enter your USDA API key"
+              class="flex-1 px-3 py-2 rounded-xl border border-zinc-800 text-xs font-medium bg-zinc-950 text-zinc-100" />
+            <button id="saveUsdaKeyBtn" type="button"
+              class="px-3 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold transition shrink-0">
+              Save Key
+            </button>
+            <button id="clearUsdaKeyBtn" type="button"
+              class="px-2.5 py-2 rounded-xl border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs font-semibold transition shrink-0">
+              Clear
+            </button>
+          </div>
+          <p id="usdaKeyStatus" class="text-[11px] text-zinc-400"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste Recipe Modal (Import from ProteinKitchen) -->
+  <div id="pasteRecipeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="bg-zinc-900 rounded-2xl shadow-xl border border-zinc-800 w-full max-w-md overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-zinc-50 flex items-center gap-2">
+            <i data-lucide="clipboard-paste" class="w-4 h-4 text-zinc-200"></i>Paste Recipe
+          </h3>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Import JSON from ProteinKitchen (values are per serving)</p>
+        </div>
+        <button id="closePasteRecipeModal" type="button" aria-label="Close"
+          class="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="pasteRecipeInput" class="text-xs font-semibold text-zinc-300">Recipe JSON</label>
+            <button id="pasteFromClipboardBtn" type="button"
+              class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">
+              <i data-lucide="clipboard" class="w-3 h-3"></i>Paste
+            </button>
+          </div>
+          <textarea id="pasteRecipeInput" rows="4"
+            placeholder='{"name":"Chicken Bowl","calories":420,"protein":38,"carbs":42,"fat":11,"servings":1}'
+            class="w-full px-3 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-xs font-mono text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500"></textarea>
+          <p id="pasteRecipeError" class="hidden mt-1.5 text-xs font-medium text-rose-400"></p>
+        </div>
+
+        <!-- Validated Preview -->
+        <div id="pasteRecipePreview" class="hidden rounded-xl border border-zinc-800 bg-zinc-950 p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-zinc-400">Preview (Per Serving)</p>
+              <h4 id="prPreviewName" class="text-sm font-bold text-zinc-50 mt-0.5 break-words"></h4>
+            </div>
+            <span id="prPreviewServingsBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-zinc-800 text-zinc-200 shrink-0"></span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2">
+              <p class="text-[10px] text-zinc-400">Calories</p>
+              <p id="prPreviewCal" class="text-sm font-bold text-zinc-50">0</p>
+            </div>
+            <div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2">
+              <p class="text-[10px] text-zinc-400">Protein</p>
+              <p id="prPreviewP" class="text-sm font-bold text-zinc-50">0g</p>
+            </div>
+            <div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2">
+              <p class="text-[10px] text-zinc-400">Carbs</p>
+              <p id="prPreviewC" class="text-sm font-bold text-zinc-50">0g</p>
+            </div>
+            <div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2">
+              <p class="text-[10px] text-zinc-400">Fat</p>
+              <p id="prPreviewF" class="text-sm font-bold text-zinc-50">0g</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label for="pasteRecipeServingsInput" class="block text-xs font-medium text-zinc-300 mb-1">Servings to Log</label>
+              <input id="pasteRecipeServingsInput" type="number" min="0.1" max="50" step="0.25" value="1"
+                class="w-full px-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-xs font-semibold text-zinc-100" />
+            </div>
+            <div>
+              <label for="pasteRecipeMealSelect" class="block text-xs font-medium text-zinc-300 mb-1">Meal</label>
+              <select id="pasteRecipeMealSelect"
+                class="w-full px-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-xs font-semibold text-zinc-100">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snack">Snack</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="prTotalSummary" class="text-[11px] text-zinc-400"></p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancelPasteRecipeBtn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-zinc-800 text-zinc-300 hover:bg-zinc-800 transition">
+            Cancel
+          </button>
+          <button id="confirmPasteRecipeBtn" type="button" disabled
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-100 hover:bg-white text-zinc-950 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            Log Recipe
           </button>
         </div>
       </div>
@@ -1629,8 +1780,8 @@
         { id: 'f187', name: 'CB Chili Chipotle Chicken Burrito', category: 'California Burrito', calories: 817, protein: 44.0, carbs: 104.0, fat: 25.0, serving: '1 burrito (460g)' },
         { id: 'f188', name: 'CB Mexican Paneer Burrito', category: 'California Burrito', calories: 878, protein: 38.0, carbs: 105.0, fat: 34.0, serving: '1 burrito (460g)' },
         { id: 'f189', name: 'CB Crispy Mushroom Burrito', category: 'California Burrito', calories: 846, protein: 30.0, carbs: 114.0, fat: 30.0, serving: '1 burrito (450g)' },
-        { id: 'f190', name: 'CB PRO Bowl — Mexican Paneer', category: 'California Burrito', calories: 575, protein: 23.0, carbs: 51.0, fat: 31.0, serving: '1 PRO bowl (350g)' },
-        { id: 'f191', name: 'CB PRO Salad — Grilled BBQ Chicken', category: 'California Burrito', calories: 350, protein: 32.0, carbs: 24.0, fat: 14.0, serving: '1 PRO salad (340g)' },
+        { id: 'f190', name: 'CB PRO Bowl - Mexican Paneer', category: 'California Burrito', calories: 575, protein: 23.0, carbs: 51.0, fat: 31.0, serving: '1 PRO bowl (350g)' },
+        { id: 'f191', name: 'CB PRO Salad - Grilled BBQ Chicken', category: 'California Burrito', calories: 350, protein: 32.0, carbs: 24.0, fat: 14.0, serving: '1 PRO salad (340g)' },
         { id: 'f192', name: 'CB Grilled BBQ Chicken (Filling)', category: 'California Burrito', calories: 185, protein: 21.4, carbs: 1.8, fat: 10.2, serving: '1 portion (100g)' },
         { id: 'f193', name: 'CB Crispy Peri Peri Chicken (Filling)', category: 'California Burrito', calories: 253, protein: 19.4, carbs: 13.8, fat: 13.4, serving: '1 portion (100g)' },
         { id: 'f194', name: 'CB Chili Chipotle Chicken (Filling)', category: 'California Burrito', calories: 206, protein: 18.0, carbs: 7.0, fat: 11.8, serving: '1 portion (100g)' },
@@ -1739,18 +1890,18 @@
         { id: 'f297', name: 'Amul Cheese Cube', category: 'Oils, Ghee & Fats', calories: 80, protein: 5.0, carbs: 0.4, fat: 6.5, serving: '1 cube (25g)' },
         { id: 'f298', name: 'Epigamia Natural Greek Yogurt', category: 'Greek Yogurt', calories: 58, protein: 6.1, carbs: 4.0, fat: 1.9, serving: '1 cup (85g)' },
         { id: 'f299', name: 'Epigamia Turbo 17g Protein Greek Yogurt', category: 'Greek Yogurt', calories: 90, protein: 17.0, carbs: 5.5, fat: 0.0, serving: '1 cup (140g)' },
-        { id: 'f300', name: 'Epigamia Greek Yogurt — Blueberry', category: 'Greek Yogurt', calories: 79, protein: 5.2, carbs: 11.0, fat: 1.6, serving: '1 cup (85g)' },
-        { id: 'f301', name: 'Epigamia Greek Yogurt — Strawberry', category: 'Greek Yogurt', calories: 76, protein: 5.5, carbs: 10.0, fat: 1.6, serving: '1 cup (85g)' },
-        { id: 'f302', name: 'Epigamia Greek Yogurt — Green Apple', category: 'Greek Yogurt', calories: 97, protein: 5.9, carbs: 14.0, fat: 1.9, serving: '1 cup (90g)' },
-        { id: 'f303', name: 'Epigamia Greek Yogurt — Rose & Lychee', category: 'Greek Yogurt', calories: 79, protein: 4.5, carbs: 11.6, fat: 1.6, serving: '1 cup (90g)' },
-        { id: 'f304', name: 'Epigamia Greek Yogurt — Alphonso Mango', category: 'Greek Yogurt', calories: 81, protein: 5.2, carbs: 11.5, fat: 1.6, serving: '1 cup (85g)' },
+        { id: 'f300', name: 'Epigamia Greek Yogurt - Blueberry', category: 'Greek Yogurt', calories: 79, protein: 5.2, carbs: 11.0, fat: 1.6, serving: '1 cup (85g)' },
+        { id: 'f301', name: 'Epigamia Greek Yogurt - Strawberry', category: 'Greek Yogurt', calories: 76, protein: 5.5, carbs: 10.0, fat: 1.6, serving: '1 cup (85g)' },
+        { id: 'f302', name: 'Epigamia Greek Yogurt - Green Apple', category: 'Greek Yogurt', calories: 97, protein: 5.9, carbs: 14.0, fat: 1.9, serving: '1 cup (90g)' },
+        { id: 'f303', name: 'Epigamia Greek Yogurt - Rose & Lychee', category: 'Greek Yogurt', calories: 79, protein: 4.5, carbs: 11.6, fat: 1.6, serving: '1 cup (90g)' },
+        { id: 'f304', name: 'Epigamia Greek Yogurt - Alphonso Mango', category: 'Greek Yogurt', calories: 81, protein: 5.2, carbs: 11.5, fat: 1.6, serving: '1 cup (85g)' },
         { id: 'f305', name: 'Milky Mist Natural Greek Yogurt', category: 'Greek Yogurt', calories: 80, protein: 8.6, carbs: 6.5, fat: 2.2, serving: '1 cup (100g)' },
         { id: 'f306', name: 'Milky Mist Blueberry Greek Yogurt', category: 'Greek Yogurt', calories: 102, protein: 7.0, carbs: 13.9, fat: 2.0, serving: '1 cup (100g)' },
         { id: 'f307', name: 'Milky Mist Honey & Fig Greek Yogurt', category: 'Greek Yogurt', calories: 100, protein: 6.0, carbs: 14.5, fat: 2.0, serving: '1 cup (100g)' },
         { id: 'f308', name: 'Milky Mist Skyr High Protein Plain', category: 'Greek Yogurt', calories: 96, protein: 11.0, carbs: 9.5, fat: 1.5, serving: '1 cup (100g)' },
         { id: 'f309', name: 'Milky Mist Skyr Blueberry Yogurt', category: 'Greek Yogurt', calories: 109, protein: 10.0, carbs: 14.0, fat: 1.4, serving: '1 cup (100g)' },
-        { id: 'f310', name: 'Akshayakalpa Organic Greek Yogurt — Plain', category: 'Greek Yogurt', calories: 87, protein: 7.0, carbs: 6.9, fat: 3.5, serving: '1 cup (90g)' },
-        { id: 'f311', name: 'Akshayakalpa Organic Greek Yogurt — Mango', category: 'Greek Yogurt', calories: 94, protein: 5.7, carbs: 10.7, fat: 3.2, serving: '1 cup (90g)' },
+        { id: 'f310', name: 'Akshayakalpa Organic Greek Yogurt - Plain', category: 'Greek Yogurt', calories: 87, protein: 7.0, carbs: 6.9, fat: 3.5, serving: '1 cup (90g)' },
+        { id: 'f311', name: 'Akshayakalpa Organic Greek Yogurt - Mango', category: 'Greek Yogurt', calories: 94, protein: 5.7, carbs: 10.7, fat: 3.2, serving: '1 cup (90g)' },
         { id: 'f312', name: 'FAGE Total 0% Plain Greek Yogurt', category: 'Greek Yogurt', calories: 84, protein: 16.0, carbs: 5.0, fat: 0.0, serving: '1 cup (150g)' },
         { id: 'f313', name: 'FAGE Total 2% Plain Greek Yogurt', category: 'Greek Yogurt', calories: 107, protein: 15.0, carbs: 5.0, fat: 3.0, serving: '1 cup (150g)' },
         { id: 'f314', name: 'FAGE Total 5% Plain Greek Yogurt', category: 'Greek Yogurt', calories: 142, protein: 13.5, carbs: 5.0, fat: 7.5, serving: '1 cup (150g)' },
@@ -1995,7 +2146,7 @@
         { id: 'f553', name: 'Egg Keema Masala (2 eggs)', category: 'Egg Dishes', calories: 234, protein: 14.0, carbs: 7.5, fat: 16.5, serving: '1 katori (170g)' },
         { id: 'f554', name: 'Amul Malai Paneer Bhurji (100g paneer)', category: 'Paneer Dishes (Amul Malai)', calories: 391, protein: 20.8, carbs: 9.0, fat: 30.2, serving: '100g paneer + masala (160g)' },
         { id: 'f555', name: 'Amul Malai Paneer Bhurji (150g paneer)', category: 'Paneer Dishes (Amul Malai)', calories: 556, protein: 31.0, carbs: 11.8, fat: 42.8, serving: '150g paneer + masala (220g)' },
-        { id: 'f556', name: 'Amul Malai Paneer Bhurji — Low Oil (100g)', category: 'Paneer Dishes (Amul Malai)', calories: 368, protein: 20.8, carbs: 9.0, fat: 27.7, serving: '100g paneer + 0.5 tsp oil (155g)' },
+        { id: 'f556', name: 'Amul Malai Paneer Bhurji - Low Oil (100g)', category: 'Paneer Dishes (Amul Malai)', calories: 368, protein: 20.8, carbs: 9.0, fat: 27.7, serving: '100g paneer + 0.5 tsp oil (155g)' },
         { id: 'f557', name: 'Egg & Amul Malai Paneer Bhurji (2 eggs + 100g)', category: 'Paneer Dishes (Amul Malai)', calories: 542, protein: 33.4, carbs: 10.2, fat: 40.8, serving: '2 eggs + 100g paneer (260g)' },
         { id: 'f558', name: 'Egg & Amul Malai Paneer Omelette (2 eggs + 50g)', category: 'Paneer Dishes (Amul Malai)', calories: 362, protein: 22.8, carbs: 4.5, fat: 28.1, serving: '2 eggs + 50g paneer (160g)' },
         { id: 'f559', name: 'Pan-Tossed Amul Malai Paneer (100g)', category: 'Paneer Dishes (Amul Malai)', calories: 348, protein: 20.2, carbs: 5.0, fat: 27.5, serving: '100g paneer + 0.5 tsp oil (105g)' },
@@ -3274,10 +3425,11 @@
         return new Date(y, m - 1, d);
       }
 
-      const todayKey = formatDateKey(new Date());
+      function getTodayKey() { return formatDateKey(new Date()); }
+      let lastKnownTodayKey = getTodayKey();
 
       const defaultState = {
-        selectedDate: todayKey,
+        selectedDate: getTodayKey(),
         selectedMeal: 'Breakfast',
         activeTab: 'log',
         libraryCategory: 'All',
@@ -3321,6 +3473,38 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      const BACKUP_META_KEY = 'calorietrack_last_backup_v1';
+      const USDA_KEY_STORAGE = 'calorietrack_usda_key_v1';
+
+      function getUsdaApiKey() {
+        try {
+          const saved = (localStorage.getItem(USDA_KEY_STORAGE) || '').trim();
+          return saved || 'DEMO_KEY';
+        } catch (e) {
+          return 'DEMO_KEY';
+        }
+      }
+
+      function hasCustomUsdaKey() {
+        try {
+          return Boolean((localStorage.getItem(USDA_KEY_STORAGE) || '').trim());
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setSaveWarningVisible(visible, message) {
+        const banner = document.getElementById('saveWarningBanner');
+        const txt = document.getElementById('saveWarningText');
+        if (!banner) return;
+        if (visible) {
+          if (txt && message) txt.textContent = message;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -3331,8 +3515,57 @@
             recipes: state.recipes,
             customFoods: state.customFoods
           }));
+          setSaveWarningVisible(false);
+          return true;
         } catch (e) {
-          // Ignore storage quota or sandbox restrictions
+          setSaveWarningVisible(true, 'Could not save changes to device storage (quota full or private mode). Download a Backup JSON now.');
+          showToast('Saving failed! Use Backup JSON to protect your data.', 'rose');
+          return false;
+        }
+      }
+
+      function recordBackupTimestamp() {
+        try {
+          localStorage.setItem(BACKUP_META_KEY, new Date().toISOString());
+        } catch (e) {}
+        renderBackupStatus();
+      }
+
+      function renderBackupStatus() {
+        const textEl = document.getElementById('lastBackupText');
+        const remBtn = document.getElementById('backupReminderBtn');
+        if (!textEl || !remBtn) return;
+        let rawTs = '';
+        try { rawTs = localStorage.getItem(BACKUP_META_KEY) || ''; } catch (e) {}
+        const hasAnyData = Object.keys(state.days || {}).some(k => {
+          const d = state.days[k];
+          return (d && ((d.entries && d.entries.length > 0) || (d.steps > 0) || (d.water > 0)));
+        }) || (state.recipes && state.recipes.length > 0) || (state.customFoods && state.customFoods.length > 0);
+
+        if (!rawTs) {
+          textEl.textContent = 'Last backup: Never';
+          if (hasAnyData) {
+            remBtn.textContent = 'No backup yet - Backup JSON';
+            remBtn.classList.remove('hidden');
+          } else {
+            remBtn.classList.add('hidden');
+          }
+          return;
+        }
+        const dt = new Date(rawTs);
+        if (Number.isNaN(dt.getTime())) {
+          textEl.textContent = 'Last backup: Never';
+          remBtn.classList.add('hidden');
+          return;
+        }
+        const formatted = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const ageDays = Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24));
+        textEl.textContent = `Last backup: ${formatted}`;
+        if (ageDays > 7) {
+          remBtn.textContent = `${ageDays} days ago - Backup JSON`;
+          remBtn.classList.remove('hidden');
+        } else {
+          remBtn.classList.add('hidden');
         }
       }
 
@@ -3473,7 +3706,7 @@
       }
 
       function formatFriendlyDate(dateKey) {
-        if (dateKey === todayKey) return 'Today';
+        if (dateKey === getTodayKey()) return 'Today';
         const d = parseDateKey(dateKey);
         const yesterday = new Date();
         yesterday.setDate(yesterday.getDate() - 1);
@@ -3705,7 +3938,7 @@
         }
         const container = document.getElementById('miniQuickPicks');
         if (picks.length === 0) {
-          container.innerHTML = '<span class="text-xs text-zinc-500">No quick match — enter custom values above.</span>';
+          container.innerHTML = '<span class="text-xs text-zinc-500">No quick match - enter custom values above.</span>';
           return;
         }
         container.innerHTML = picks.map(f => {
@@ -4023,7 +4256,7 @@
               </div>
               <div>
                 <p class="text-sm font-bold text-zinc-100">No recipes created yet</p>
-                <p class="text-xs text-zinc-400 mt-1 max-w-md mx-auto">Combine multiple foods—like Overnight Oats (oats + milk + Greek yogurt + whey + fruit)—into one reusable meal and log it in a single tap.</p>
+                <p class="text-xs text-zinc-400 mt-1 max-w-md mx-auto">Combine multiple foods - like Overnight Oats (oats + milk + Greek yogurt + whey + fruit) - into one reusable meal and log it in a single tap.</p>
               </div>
               <button type="button" id="emptyCreateRecipeBtn"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition">
@@ -4350,11 +4583,11 @@
           }
 
           const isSelected = key === state.selectedDate;
-          const isToday = key === todayKey;
+          const isToday = key === getTodayKey();
           const ringCls = isSelected ? 'ring-2 ring-zinc-100 ring-offset-1 ring-offset-zinc-950' : '';
           const todayDot = isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isHighContrastTile ? 'bg-zinc-950' : 'bg-white'} absolute top-1 right-1"></span>` : '';
           const heightCls = calendarViewMode === 'both' ? 'min-h-[3.75rem] py-1' : 'h-12';
-          const tooltip = `${key} — ${hasLogs ? `${cal.toLocaleString()} kcal` : 'No food'} · ${hasSteps ? `${steps.toLocaleString()} steps` : '0 steps'}`;
+          const tooltip = `${key} - ${hasLogs ? `${cal.toLocaleString()} kcal` : 'No food'} · ${hasSteps ? `${steps.toLocaleString()} steps` : '0 steps'}`;
 
           cells += `
             <button type="button" data-cal-date="${key}" title="${tooltip}"
@@ -4486,7 +4719,7 @@
       document.getElementById('prevDayBtn').addEventListener('click', () => shiftDate(-1));
       document.getElementById('nextDayBtn').addEventListener('click', () => shiftDate(1));
       document.getElementById('todayBtn').addEventListener('click', () => {
-        state.selectedDate = todayKey;
+        state.selectedDate = getTodayKey();
         resetFoodForm();
         renderAll();
       });
@@ -4504,7 +4737,7 @@
         renderCalendar();
       });
       document.getElementById('calTodayBtn').addEventListener('click', () => {
-        state.selectedDate = todayKey;
+        state.selectedDate = getTodayKey();
         closeCalendarModal();
         resetFoodForm();
         renderAll();
@@ -5290,7 +5523,7 @@
           return;
         }
         if (typeof Html5Qrcode === 'undefined') {
-          setScannerStatus('Camera scanner library unavailable offline — type the barcode below or upload a photo.', true);
+          setScannerStatus('Camera scanner library unavailable offline - type the barcode below or upload a photo.', true);
           return;
         }
         setScannerStatus('Starting camera...');
@@ -5372,38 +5605,78 @@
             }));
           }
 
-          // 2. Open Food Facts search with short 4-second timeout
+          // 2. Online search requires internet
           let webReached = false;
-          try {
-            const offUrl = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(query)}&page_size=6`;
-            const data = await fetchJsonWithTimeout(offUrl, 4000);
-            webReached = true;
-            const hits = (data.hits || []).filter(p => p.product_name || p.brands);
-            hits.forEach(p => {
-              const parsed = parseOpenFoodFactsProduct(p, currentScannedBarcode);
-              parsed.sourceTag = 'Open Food Facts';
-              pushUnique(parsed);
-            });
-          } catch (err) {}
+          let usdaRateLimited = false;
+          const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
 
-          // 3. Fast fallback: USDA FoodData Central (4s timeout) if needed
-          if (combined.length < 4) {
+          if (isOnline) {
+            // Open Food Facts search with short 4-second timeout
             try {
-              const usdaUrl = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=${encodeURIComponent(query)}&pageSize=6`;
-              const uData = await fetchJsonWithTimeout(usdaUrl, 4000);
+              const offUrl = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(query)}&page_size=6`;
+              const data = await fetchJsonWithTimeout(offUrl, 4000);
               webReached = true;
-              const foods = Array.isArray(uData.foods) ? uData.foods : [];
-              foods.forEach(item => pushUnique(parseUsdaFoodItem(item, currentScannedBarcode)));
+              const hits = (data.hits || []).filter(p => p.product_name || p.brands);
+              hits.forEach(p => {
+                const parsed = parseOpenFoodFactsProduct(p, currentScannedBarcode);
+                parsed.sourceTag = 'Open Food Facts';
+                pushUnique(parsed);
+              });
             } catch (err) {}
+
+            // 3. Fast fallback: USDA FoodData Central (4s timeout) using saved device key or DEMO_KEY
+            if (combined.length < 4) {
+              const apiKey = getUsdaApiKey();
+              const ctrl = new AbortController();
+              const timer = setTimeout(() => ctrl.abort(), 4000);
+              try {
+                const usdaUrl = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(query)}&pageSize=6`;
+                const uRes = await fetch(usdaUrl, { signal: ctrl.signal });
+                webReached = true;
+                if (uRes.status === 429) {
+                  usdaRateLimited = true;
+                } else {
+                  const uData = await uRes.json();
+                  if (uData && uData.error && (uData.error.code === 'OVER_RATE_LIMIT' || String(uData.error.message || '').toLowerCase().includes('rate limit'))) {
+                    usdaRateLimited = true;
+                  } else if (uRes.ok) {
+                    const foods = Array.isArray(uData.foods) ? uData.foods : [];
+                    foods.forEach(item => pushUnique(parseUsdaFoodItem(item, currentScannedBarcode)));
+                  }
+                }
+              } catch (err) {
+                // Network error or timeout - never invent nutrition values
+              } finally {
+                clearTimeout(timer);
+              }
+            }
           }
 
-          setScannerStatus('');
+          if (usdaRateLimited) {
+            setScannerStatus(
+              hasCustomUsdaKey()
+                ? 'Your saved USDA API key hit its rate limit. Try again later or enter values manually below.'
+                : 'USDA DEMO_KEY rate limit reached. Open Goals & Settings to save your own free USDA API key (stored only on this device).',
+              true
+            );
+          } else if (!isOnline) {
+            setScannerStatus('You are offline. Online food search needs internet; showing built-in database matches only.', true);
+          } else {
+            setScannerStatus('');
+          }
+
           if (combined.length === 0) {
-            if (!webReached) {
-              setScannerStatus('Web nutrition search timed out or was blocked — tap "Open Google Search ↗" above to check macros and save below.', true);
+            if (!isOnline) {
+              resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center">Offline mode: no built-in match found. Connect to the internet to search online, or enter the macros manually below.</div>`;
+              resultsEl.classList.remove('hidden');
+            } else if (usdaRateLimited) {
+              resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center space-y-2"><p>No Open Food Facts match, and the USDA DEMO_KEY limit was reached. CalorieTrack will never invent nutrition values.</p><button type="button" data-open-usda-settings="true" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-bold text-[11px] hover:bg-white transition">Save Your USDA Key in Settings</button></div>`;
+              resultsEl.classList.remove('hidden');
+            } else if (!webReached) {
+              setScannerStatus('Web nutrition search timed out or was blocked. Tap "Open Google Search" above to check macros and save below.', true);
             } else {
-              setScannerStatus('No exact match found on Open Food Facts — tap "Open Google Search ↗" above to look it up and save below.', true);
-              resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center">No exact match found online. Tap <strong>Open Google Search ↗</strong> above and enter the macros below to save it!</div>`;
+              setScannerStatus('No exact match found online. Tap "Open Google Search" above to look it up and save below.', true);
+              resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center">No exact match found online. Tap <strong>Open Google Search</strong> above and enter the macros below to save it!</div>`;
               resultsEl.classList.remove('hidden');
             }
             return;
@@ -5467,7 +5740,7 @@
         if (!file) return;
         e.target.value = '';
         if (typeof Html5Qrcode === 'undefined') {
-          setScannerStatus('Barcode image decoder unavailable — enter the barcode digits manually.', true);
+          setScannerStatus('Barcode image decoder unavailable - enter the barcode digits manually.', true);
           return;
         }
         await stopBarcodeCamera();
@@ -5498,6 +5771,10 @@
 
       document.getElementById('ocrCoverBtn').addEventListener('click', async () => {
         if (!currentCoverDataUrl) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          showToast('Label reading requires an internet connection. Type the product name manually.', 'rose');
+          return;
+        }
         const btnTxt = document.getElementById('ocrCoverBtnText');
         btnTxt.textContent = 'Reading cover text...';
         try {
@@ -5522,12 +5799,12 @@
           if (cleaned) {
             document.getElementById('coverProductNameInput').value = cleaned;
             document.getElementById('saveFoodNameInput').value = cleaned;
-            showToast('Read text from cover — tap Search Web!', 'sky');
+            showToast('Read text from cover - tap Search Web!', 'sky');
           } else {
-            showToast('Could not read clear text — please type the product name.', 'rose');
+            showToast('Could not read clear text - please type the product name.', 'rose');
           }
         } catch (err) {
-          showToast('Auto-read unavailable — please type the product name from the cover.', 'rose');
+          showToast('Auto-read unavailable - please type the product name from the cover.', 'rose');
         } finally {
           btnTxt.textContent = 'Auto-Read Product Name from Cover Photo';
         }
@@ -5680,7 +5957,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('Downloaded CalorieTrack.html — open in Chrome & tap Add to Home Screen', 'emerald');
+        showToast('Downloaded CalorieTrack.html - open in Chrome & tap Add to Home Screen', 'emerald');
       });
 
       // --- Quick-Add Serving & Confirmation Modal ---
@@ -5821,6 +6098,7 @@
           a.click();
           a.remove();
           URL.revokeObjectURL(url);
+          recordBackupTimestamp();
           showToast('Backup JSON downloaded!', 'emerald');
         } catch (err) {
           showToast('Could not create JSON backup', 'rose');
@@ -6073,7 +6351,7 @@
         document.getElementById('goalProteinInput').value = protein;
         document.getElementById('goalCarbsInput').value = carbs;
         document.getElementById('goalFatInput').value = fat;
-        showToast(`Estimated ${targetCal.toLocaleString()} kcal/day — click Save to apply`, 'sky');
+        showToast(`Estimated ${targetCal.toLocaleString()} kcal/day - click Save to apply`, 'sky');
       });
 
       // Clear Day Confirmation Modal
@@ -6178,9 +6456,317 @@
         applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
       });
 
+      // --- Save Warning & Backup Status Handlers ---
+      document.getElementById('saveWarningBackupBtn').addEventListener('click', () => {
+        document.getElementById('backupJsonBtn').click();
+      });
+      document.getElementById('dismissSaveWarningBtn').addEventListener('click', () => {
+        setSaveWarningVisible(false);
+      });
+      document.getElementById('backupReminderBtn').addEventListener('click', () => {
+        document.getElementById('backupJsonBtn').click();
+      });
+
+      // --- USDA API Key Settings (Device-Only) ---
+      function syncUsdaKeyUI() {
+        const inp = document.getElementById('usdaApiKeyInput');
+        const st = document.getElementById('usdaKeyStatus');
+        if (!inp || !st) return;
+        let saved = '';
+        try { saved = (localStorage.getItem(USDA_KEY_STORAGE) || '').trim(); } catch (e) {}
+        inp.value = saved;
+        st.textContent = saved
+          ? 'Custom USDA API key is saved on this device.'
+          : 'Currently using the shared USDA DEMO_KEY.';
+      }
+
+      document.getElementById('saveUsdaKeyBtn').addEventListener('click', () => {
+        const inp = document.getElementById('usdaApiKeyInput');
+        const val = (inp.value || '').trim();
+        if (!val) {
+          showToast('Enter a valid USDA API key or tap Clear', 'rose');
+          return;
+        }
+        try {
+          localStorage.setItem(USDA_KEY_STORAGE, val);
+          syncUsdaKeyUI();
+          showToast('USDA API key saved on this device');
+        } catch (e) {
+          setSaveWarningVisible(true, 'Could not save USDA API key to device storage.');
+        }
+      });
+
+      document.getElementById('clearUsdaKeyBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(USDA_KEY_STORAGE); } catch (e) {}
+        syncUsdaKeyUI();
+        showToast('Cleared custom USDA API key', 'slate');
+      });
+
+      document.getElementById('webSearchResults').addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-usda-settings]')) {
+          closeScannerModal();
+          openGoalsModal();
+          setTimeout(() => {
+            const inp = document.getElementById('usdaApiKeyInput');
+            if (inp) inp.focus();
+          }, 120);
+        }
+      });
+
+      // Sync USDA key field whenever Goals modal opens
+      document.getElementById('openGoalsBtn').addEventListener('click', syncUsdaKeyUI);
+
+      // --- Import from ProteinKitchen: Paste Recipe Modal ---
+      const pasteRecipeModal = document.getElementById('pasteRecipeModal');
+      let parsedPasteRecipe = null;
+
+      function parsePastedRecipeJson(rawText) {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) return { ok: false, error: '' };
+        let obj;
+        try {
+          obj = JSON.parse(trimmed);
+        } catch (e) {
+          return { ok: false, error: 'Invalid JSON format. Paste the full {"name":...} recipe object.' };
+        }
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+          return { ok: false, error: 'Expected a JSON object like {"name":"","calories":0,"protein":0,"carbs":0,"fat":0,"servings":1}.' };
+        }
+        const name = typeof obj.name === 'string' ? obj.name.trim() : '';
+        if (!name) {
+          return { ok: false, error: 'Recipe "name" is required and cannot be empty.' };
+        }
+        const reqNums = ['calories', 'protein', 'carbs', 'fat'];
+        for (const key of reqNums) {
+          if (typeof obj[key] !== 'number' || !Number.isFinite(obj[key]) || obj[key] < 0) {
+            return { ok: false, error: `Field "${key}" must be a valid non-negative number.` };
+          }
+        }
+        const servings = (obj.servings === undefined || obj.servings === null) ? 1 : obj.servings;
+        if (typeof servings !== 'number' || !Number.isFinite(servings) || servings <= 0) {
+          return { ok: false, error: 'Field "servings" must be a positive number.' };
+        }
+        return {
+          ok: true,
+          data: {
+            name,
+            calories: Number(obj.calories),
+            protein: Number(obj.protein),
+            carbs: Number(obj.carbs),
+            fat: Number(obj.fat),
+            servings: Number(servings)
+          }
+        };
+      }
+
+      function updatePasteRecipeTotalSummary() {
+        const sumEl = document.getElementById('prTotalSummary');
+        const srvInput = document.getElementById('pasteRecipeServingsInput');
+        if (!parsedPasteRecipe || !sumEl || !srvInput) return;
+        const mult = Math.max(0.1, parseFloat(srvInput.value) || 1);
+        const totCal = Math.round(parsedPasteRecipe.calories * mult);
+        const totP = Number((parsedPasteRecipe.protein * mult).toFixed(1));
+        const totC = Number((parsedPasteRecipe.carbs * mult).toFixed(1));
+        const totF = Number((parsedPasteRecipe.fat * mult).toFixed(1));
+        sumEl.textContent = `Total to log (${mult} serving${mult === 1 ? '' : 's'}): ${totCal} kcal | P ${totP}g | C ${totC}g | F ${totF}g`;
+      }
+
+      function refreshPasteRecipePreview() {
+        const raw = document.getElementById('pasteRecipeInput').value;
+        const errEl = document.getElementById('pasteRecipeError');
+        const prevEl = document.getElementById('pasteRecipePreview');
+        const confirmBtn = document.getElementById('confirmPasteRecipeBtn');
+        const res = parsePastedRecipeJson(raw);
+
+        if (!res.ok) {
+          parsedPasteRecipe = null;
+          prevEl.classList.add('hidden');
+          confirmBtn.disabled = true;
+          if (res.error) {
+            errEl.textContent = res.error;
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.classList.add('hidden');
+          }
+          return;
+        }
+
+        parsedPasteRecipe = res.data;
+        errEl.classList.add('hidden');
+        document.getElementById('prPreviewName').textContent = res.data.name;
+        document.getElementById('prPreviewServingsBadge').textContent = `${res.data.servings} srv in JSON`;
+        document.getElementById('prPreviewCal').textContent = Math.round(res.data.calories);
+        document.getElementById('prPreviewP').textContent = `${Number(res.data.protein.toFixed(1))}g`;
+        document.getElementById('prPreviewC').textContent = `${Number(res.data.carbs.toFixed(1))}g`;
+        document.getElementById('prPreviewF').textContent = `${Number(res.data.fat.toFixed(1))}g`;
+        document.getElementById('pasteRecipeServingsInput').value = res.data.servings;
+        updatePasteRecipeTotalSummary();
+        prevEl.classList.remove('hidden');
+        confirmBtn.disabled = false;
+      }
+
+      function openPasteRecipeModal() {
+        parsedPasteRecipe = null;
+        document.getElementById('pasteRecipeInput').value = '';
+        document.getElementById('pasteRecipeError').classList.add('hidden');
+        document.getElementById('pasteRecipePreview').classList.add('hidden');
+        document.getElementById('confirmPasteRecipeBtn').disabled = true;
+        document.getElementById('pasteRecipeMealSelect').value = state.selectedMeal || 'Breakfast';
+        pasteRecipeModal.classList.remove('hidden');
+        pasteRecipeModal.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => document.getElementById('pasteRecipeInput').focus(), 50);
+      }
+
+      function closePasteRecipeModal() {
+        pasteRecipeModal.classList.add('hidden');
+        pasteRecipeModal.classList.remove('flex');
+      }
+
+      document.getElementById('openPasteRecipeBtn').addEventListener('click', openPasteRecipeModal);
+      document.getElementById('closePasteRecipeModal').addEventListener('click', closePasteRecipeModal);
+      document.getElementById('cancelPasteRecipeBtn').addEventListener('click', closePasteRecipeModal);
+      pasteRecipeModal.addEventListener('click', (e) => {
+        if (e.target === pasteRecipeModal) closePasteRecipeModal();
+      });
+      document.getElementById('pasteRecipeInput').addEventListener('input', refreshPasteRecipePreview);
+      document.getElementById('pasteRecipeServingsInput').addEventListener('input', updatePasteRecipeTotalSummary);
+
+      document.getElementById('pasteFromClipboardBtn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            document.getElementById('pasteRecipeInput').value = clip;
+            refreshPasteRecipePreview();
+          } else {
+            showToast('Long-press the text box to paste', 'slate');
+          }
+        } catch (err) {
+          showToast('Clipboard access blocked. Paste directly into the box.', 'slate');
+        }
+      });
+
+      document.getElementById('confirmPasteRecipeBtn').addEventListener('click', () => {
+        if (!parsedPasteRecipe) return;
+        const mult = Math.max(0.1, parseFloat(document.getElementById('pasteRecipeServingsInput').value) || 1);
+        const meal = document.getElementById('pasteRecipeMealSelect').value || state.selectedMeal || 'Breakfast';
+        const day = getDayData(state.selectedDate);
+        day.entries.push({
+          id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: parsedPasteRecipe.name,
+          meal,
+          servings: mult,
+          unit: 'serving',
+          calories: Math.round(parsedPasteRecipe.calories * mult),
+          protein: Number((parsedPasteRecipe.protein * mult).toFixed(1)),
+          carbs: Number((parsedPasteRecipe.carbs * mult).toFixed(1)),
+          fat: Number((parsedPasteRecipe.fat * mult).toFixed(1))
+        });
+        saveState();
+        renderAll();
+        closePasteRecipeModal();
+        showToast(`Logged ${parsedPasteRecipe.name} to ${meal}`);
+      });
+
+      // --- Android Back Button Modal History Support ---
+      const trackedModals = [
+        { id: 'goalsModal', close: closeGoalsModal },
+        { id: 'confirmModal', close: () => { confirmModal.classList.add('hidden'); confirmModal.classList.remove('flex'); } },
+        { id: 'calendarModal', close: () => { const m = document.getElementById('calendarModal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } } },
+        { id: 'scannerModal', close: closeScannerModal },
+        { id: 'shortcutModal', close: () => { const m = document.getElementById('shortcutModal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } } },
+        { id: 'quickAddConfirmModal', close: () => { const m = document.getElementById('quickAddConfirmModal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } } },
+        { id: 'restoreConfirmModal', close: closeRestoreConfirmModal },
+        { id: 'pasteRecipeModal', close: closePasteRecipeModal }
+      ];
+
+      let modalHistoryDepth = 0;
+      let closingFromPopstate = false;
+
+      trackedModals.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let wasOpen = !el.classList.contains('hidden');
+        const observer = new MutationObserver(() => {
+          const isOpen = !el.classList.contains('hidden');
+          if (isOpen && !wasOpen) {
+            wasOpen = true;
+            try {
+              history.pushState({ ctModal: id }, '');
+              modalHistoryDepth += 1;
+            } catch (e) {}
+          } else if (!isOpen && wasOpen) {
+            wasOpen = false;
+            if (!closingFromPopstate && modalHistoryDepth > 0 && history.state && history.state.ctModal === id) {
+              modalHistoryDepth -= 1;
+              try { history.back(); } catch (e) {}
+            }
+          }
+        });
+        observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+
+      window.addEventListener('popstate', () => {
+        const openModal = [...trackedModals].reverse().find(({ id }) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+        if (openModal) {
+          closingFromPopstate = true;
+          if (modalHistoryDepth > 0) modalHistoryDepth -= 1;
+          try { openModal.close(); } finally {
+            setTimeout(() => { closingFromPopstate = false; }, 0);
+          }
+        }
+      });
+
+      // --- Midnight Rollover & Reopening Auto-Advance ---
+      function checkDayRollover() {
+        const currentToday = getTodayKey();
+        if (currentToday !== lastKnownTodayKey) {
+          const wasViewingToday = state.selectedDate === lastKnownTodayKey;
+          lastKnownTodayKey = currentToday;
+          if (wasViewingToday) {
+            state.selectedDate = currentToday;
+            calendarViewDate = parseDateKey(currentToday);
+            renderAll();
+            showToast('New day started - moved to Today', 'sky');
+          } else {
+            renderSummary();
+          }
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkDayRollover();
+      });
+      window.addEventListener('focus', checkDayRollover);
+      setInterval(checkDayRollover, 60000);
+
+      // --- Offline Service Worker Registration ---
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then((reg) => {
+              reg.addEventListener('updatefound', () => {
+                const nw = reg.installing;
+                if (!nw) return;
+                nw.addEventListener('statechange', () => {
+                  if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                    showToast('App updated! Reopen or refresh for the latest version.', 'sky');
+                  }
+                });
+              });
+            })
+            .catch(() => {});
+        });
+      }
+
       // Initial Render
       applyTheme(state.theme, false);
       renderAll();
+      renderBackupStatus();
+      syncUsdaKeyUI();
       updateFormPreview();
     })();
   </script>
