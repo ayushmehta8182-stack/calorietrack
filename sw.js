@@ -1,8 +1,9 @@
-const CACHE_NAME = 'calorietrack-cache-v1';
+const CACHE_NAME = 'calorietrack-cache-v2';
 
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
+  './foods.js',
   './manifest.json',
   './icon.png',
   './icons/icon-192.png',
