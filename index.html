@@ -104,9 +104,7 @@
       a[role="button"] {
         min-width: 44px;
       }
-    }
-        @media (pointer: coarse) { 
-      .grid-cols-7 > button {
+      #calendarGrid button {
         min-width: 0;
       }
     }
@@ -238,17 +236,17 @@
       <!-- Action Buttons -->
       <div class="order-2 sm:order-3 flex items-center gap-2 shrink-0">
         <button id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle Light / Dark Mode"
-          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
+          class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
           <i id="themeToggleIcon" data-lucide="sun" class="w-4 h-4"></i>
           <span id="themeToggleLabel" class="hidden sm:inline">Light</span>
         </button>
         <button id="openShortcutBtn" type="button" aria-label="Add Home Screen Shortcut" title="Add Home Screen Shortcut"
-          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
+          class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-50 border border-zinc-700 hover:bg-zinc-700 transition shadow-sm">
           <i data-lucide="smartphone" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Add Shortcut</span>
         </button>
         <button id="openGoalsBtn" type="button" aria-label="Goals and Settings" title="Goals and Settings"
-          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
+          class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Goals</span>
         </button>
@@ -329,18 +327,18 @@
           </div>
 
           <!-- Stats Stack -->
-          <div class="w-full sm:w-auto flex sm:flex-col justify-around gap-3 text-center sm:text-left">
-            <div class="bg-zinc-950 rounded-xl px-3.5 py-2.5 border border-zinc-800">
-              <p class="text-xs text-zinc-400 font-medium">Target</p>
-              <p id="targetCaloriesText" class="text-lg font-bold text-zinc-50">2,000 <span class="text-xs font-normal text-zinc-500">kcal</span></p>
+          <div class="w-full sm:w-auto flex sm:flex-col justify-around gap-2 sm:gap-3 text-center sm:text-left">
+            <div class="flex-1 min-w-0 bg-zinc-950 rounded-xl px-2 py-2.5 border border-zinc-800">
+              <p class="text-xs text-zinc-400 font-medium leading-tight">Target</p>
+              <p id="targetCaloriesText" class="text-base sm:text-lg font-bold text-zinc-50 break-words">2,000 <span class="text-xs font-normal text-zinc-500">kcal</span></p>
             </div>
-            <div class="bg-zinc-800/60 rounded-xl px-3.5 py-2.5 border border-zinc-700">
-              <p class="text-xs text-zinc-50 font-medium">Consumed</p>
-              <p id="consumedCaloriesText" class="text-lg font-bold text-zinc-50">0 <span class="text-xs font-normal text-zinc-50/70">kcal</span></p>
+            <div class="flex-1 min-w-0 bg-zinc-800/60 rounded-xl px-2 py-2.5 border border-zinc-700">
+              <p class="text-xs text-zinc-50 font-medium leading-tight">Consumed</p>
+              <p id="consumedCaloriesText" class="text-base sm:text-lg font-bold text-zinc-50 break-words">0 <span class="text-xs font-normal text-zinc-50/70">kcal</span></p>
             </div>
-            <div class="bg-zinc-950 rounded-xl px-3.5 py-2.5 border border-zinc-800">
-              <p class="text-xs text-zinc-400 font-medium">Meals Logged</p>
-              <p id="itemsCountText" class="text-lg font-bold text-zinc-50">0 <span class="text-xs font-normal text-zinc-500">items</span></p>
+            <div class="flex-1 min-w-0 bg-zinc-950 rounded-xl px-2 py-2.5 border border-zinc-800">
+              <p class="text-xs text-zinc-400 font-medium leading-tight">Meals Logged</p>
+              <p id="itemsCountText" class="text-base sm:text-lg font-bold text-zinc-50 break-words">0 <span class="text-xs font-normal text-zinc-500">items</span></p>
             </div>
           </div>
         </div>
@@ -599,7 +597,7 @@
             <!-- Meal Type Selector -->
             <div>
               <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Meal</label>
-              <div id="mealTypeGroup" class="grid grid-cols-4 gap-1.5">
+              <div id="mealTypeGroup" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 <button type="button" data-meal="Breakfast" aria-pressed="true"
                   class="meal-pill py-2 px-1.5 rounded-xl border border-zinc-800 text-xs font-semibold text-zinc-200 hover:border-zinc-700 transition">
                   Breakfast
@@ -1107,25 +1105,25 @@
   <!-- Color-Coded Calendar Modal -->
   <div id="calendarModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
     <div class="bg-zinc-900 rounded-2xl shadow-xl border border-zinc-800 w-full max-w-md overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
-        <div class="flex items-center gap-2">
+      <div class="flex items-center justify-between gap-1.5 px-3 sm:px-5 py-3 sm:py-4 border-b border-zinc-800">
+        <div class="flex items-center gap-1 sm:gap-2 min-w-0 flex-1">
           <button id="calPrevMonthBtn" type="button" aria-label="Previous month"
-            class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-700 transition">
+            class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-700 transition shrink-0">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <h3 id="calMonthTitle" class="text-sm sm:text-base font-bold text-zinc-50 min-w-[130px] text-center">December 2026</h3>
+          <h3 id="calMonthTitle" class="text-xs sm:text-base font-bold text-zinc-50 min-w-0 truncate text-center">December 2026</h3>
           <button id="calNextMonthBtn" type="button" aria-label="Next month"
-            class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-700 transition">
+            class="p-1.5 rounded-lg text-zinc-300 hover:bg-zinc-700 transition shrink-0">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button id="calTodayBtn" type="button"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 hover:text-white text-zinc-200 transition">
+            class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 hover:text-white text-zinc-200 transition whitespace-nowrap shrink-0">
             Today
           </button>
           <button id="closeCalendarModal" type="button" aria-label="Close calendar"
-            class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-100 hover:bg-zinc-700 transition">
+            class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-100 hover:bg-zinc-700 transition shrink-0">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -1287,8 +1285,8 @@
       <!-- STEP 2B: Not Found -> Cover Photo + Web Nutrition Search + Save -->
       <div id="scannerStepNotFound" class="hidden space-y-4">
         <div class="rounded-xl bg-zinc-800 border border-zinc-700 p-3.5 text-xs text-zinc-50">
-          <p class="font-bold">Not in database yet <span id="notFoundBarcodeText" class="font-mono font-normal"></span></p>
-          <p class="mt-0.5 text-zinc-50">Take or upload a photo of the front cover, search the web for its nutrition info, and save it to your database for future scans.</p>
+          <p class="font-bold"><span id="notFoundBannerTitle">Not in database yet</span> <span id="notFoundBarcodeText" class="font-mono font-normal"></span></p>
+          <p id="notFoundBannerDesc" class="mt-0.5 text-zinc-300">Take or upload a photo of the front cover, search the web for its nutrition info, and save it to your database for future scans.</p>
         </div>
 
         <!-- Cover Photo Capture -->
@@ -1321,7 +1319,7 @@
             </button>
           </div>
           <div class="flex items-center justify-between text-[11px]">
-            <span class="text-zinc-500">Searches Open Food Facts live database</span>
+            <span class="text-zinc-400">Searches Open Food Facts &amp; USDA live databases</span>
             <a id="googleNutritionLink" href="https://www.google.com/search?q=nutrition+facts" target="_blank" rel="noopener noreferrer"
               class="text-zinc-100 font-semibold hover:underline">Open Google Search ↗</a>
           </div>
@@ -1346,22 +1344,22 @@
           <div class="grid grid-cols-4 gap-2">
             <div>
               <label for="saveFoodP" class="block text-[11px] font-semibold text-zinc-50 mb-0.5">Protein (g)</label>
-              <input id="saveFoodP" type="number" min="0" step="0.1" value="0"
+              <input id="saveFoodP" type="number" min="0" step="0.1" value="" placeholder="Required"
                 class="w-full px-2.5 py-1.5 rounded-lg border border-zinc-800 text-xs focus:outline-none focus:border-zinc-300" />
             </div>
             <div>
               <label for="saveFoodC" class="block text-[11px] font-semibold text-zinc-50 mb-0.5">Carbs (g)</label>
-              <input id="saveFoodC" type="number" min="0" step="0.1" value="0"
+              <input id="saveFoodC" type="number" min="0" step="0.1" value="" placeholder="Required"
                 class="w-full px-2.5 py-1.5 rounded-lg border border-zinc-800 text-xs focus:outline-none focus:border-zinc-300" />
             </div>
             <div>
               <label for="saveFoodF" class="block text-[11px] font-semibold text-zinc-50 mb-0.5">Fat (g)</label>
-              <input id="saveFoodF" type="number" min="0" step="0.1" value="0"
+              <input id="saveFoodF" type="number" min="0" step="0.1" value="" placeholder="Required"
                 class="w-full px-2.5 py-1.5 rounded-lg border border-zinc-800 text-xs focus:outline-none focus:border-zinc-300" />
             </div>
             <div>
               <label for="saveFoodCal" class="block text-[11px] font-semibold text-zinc-50 mb-0.5">Calories</label>
-              <input id="saveFoodCal" type="number" min="0" step="1" value="0"
+              <input id="saveFoodCal" type="number" min="0" step="1" value="" placeholder="Required"
                 class="w-full px-2.5 py-1.5 rounded-lg border border-zinc-800 text-xs font-bold focus:outline-none focus:border-zinc-300" />
             </div>
           </div>
@@ -1457,7 +1455,7 @@
       <!-- Meal Pills -->
       <div>
         <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Select Meal</label>
-        <div id="qaMealGroup" class="grid grid-cols-4 gap-1.5">
+        <div id="qaMealGroup" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           <button type="button" data-qa-meal="Breakfast" aria-pressed="true"
             class="meal-pill py-2 px-1.5 rounded-xl border border-zinc-800 text-xs font-semibold text-zinc-200 hover:border-zinc-700 transition">Breakfast</button>
           <button type="button" data-qa-meal="Lunch" aria-pressed="false"
@@ -1563,6 +1561,7 @@
   </button>
 
   <script src="./foods.js"></script>
+  <script src="./ifct.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1748,6 +1747,26 @@
       }
 
       let state = loadState();
+      // Hydrate official IFCT 2017 raw foods into FOOD_LIBRARY under their own category
+      if (typeof IFCT_FOODS !== 'undefined' && Array.isArray(IFCT_FOODS)) {
+        IFCT_FOODS.forEach(item => {
+          if (!item || !item.code || !item.name) return;
+          const id = 'ifct_' + String(item.code).toLowerCase();
+          if (!FOOD_LIBRARY.some(f => f.id === id)) {
+            FOOD_LIBRARY.push({
+              id,
+              name: `${item.name} (IFCT Raw)`,
+              category: 'IFCT Raw',
+              calories: Number(item.calories) || 0,
+              protein: Number(item.protein) || 0,
+              carbs: Number(item.carbs) || 0,
+              fat: Number(item.fat) || 0,
+              serving: item.serving || '100g raw',
+              aliases: item.aliases || ''
+            });
+          }
+        });
+      }
       // Hydrate any user-saved / barcode-scanned foods into FOOD_LIBRARY
       (state.customFoods || []).forEach(cf => {
         if (!FOOD_LIBRARY.some(f => f.id === cf.id)) {
@@ -2029,7 +2048,7 @@
                     <div class="min-w-0">
                       <p class="text-sm font-semibold text-zinc-50 truncate">
                         ${escapeHtml(item.name)}
-                        ${(item.unit && item.unit !== 'serving') ? `<span class="text-xs font-normal text-zinc-500 ml-1">(${item.servings} ${escapeHtml(item.unit)})</span>` : (item.servings && Number(item.servings) !== 1 ? `<span class="text-xs font-normal text-zinc-500 ml-1">× ${item.servings}</span>` : '')}
+                        ${(item.unit && item.unit !== 'serving') ? `<span class="text-xs font-normal text-zinc-500 ml-1">(${escapeHtml(String(item.servings))} ${escapeHtml(item.unit)})</span>` : (item.servings && Number(item.servings) !== 1 ? `<span class="text-xs font-normal text-zinc-500 ml-1">× ${escapeHtml(String(item.servings))}</span>` : '')}
                       </p>
                       <p class="text-xs text-zinc-400 mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0.5">
                         <span class="text-zinc-100 font-medium">P: ${Math.round(item.protein)}g</span>
@@ -2043,16 +2062,16 @@
                         const matched = FOOD_LIBRARY.find(f => f.name === item.name);
                         if (!matched) return '';
                         const fav = isFavorite(matched.id);
-                        return `<button type="button" data-toggle-fav="${matched.id}" aria-label="${fav ? 'Remove from Saved Food' : 'Save to Saved Food'}" title="${fav ? 'Saved Food (click to remove)' : 'Add to Saved Food'}"
+                        return `<button type="button" data-toggle-fav="${escapeHtml(matched.id)}" aria-label="${fav ? 'Remove from Saved Food' : 'Save to Saved Food'}" title="${fav ? 'Saved Food (click to remove)' : 'Add to Saved Food'}"
                           class="p-1.5 rounded-lg transition ${fav ? 'text-zinc-100 bg-zinc-800 hover:bg-zinc-700' : 'text-zinc-400 hover:text-white hover:bg-zinc-700'}">
                           <i data-lucide="star" class="w-3.5 h-3.5 ${fav ? 'fill-zinc-100' : ''}"></i>
                         </button>`;
                       })()}
-                      <button type="button" data-edit-id="${item.id}" aria-label="Edit ${escapeHtml(item.name)}"
+                      <button type="button" data-edit-id="${escapeHtml(item.id)}" aria-label="Edit ${escapeHtml(item.name)}"
                         class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-100 hover:bg-zinc-700 transition">
                         <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                       </button>
-                      <button type="button" data-delete-id="${item.id}" aria-label="Delete ${escapeHtml(item.name)}"
+                      <button type="button" data-delete-id="${escapeHtml(item.id)}" aria-label="Delete ${escapeHtml(item.name)}"
                         class="p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-700 transition">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
@@ -2093,7 +2112,7 @@
         const q = (document.getElementById('miniQuickSearch')?.value || '').trim().toLowerCase();
         let picks;
         if (q) {
-          picks = FOOD_LIBRARY.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)).slice(0, 24);
+          picks = FOOD_LIBRARY.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q) || (f.aliases && f.aliases.toLowerCase().includes(q))).slice(0, 24);
         } else {
           const favFoods = (state.favorites || []).map(id => FOOD_LIBRARY.find(f => f.id === id)).filter(Boolean);
           const rest = FOOD_LIBRARY.filter(f => !isFavorite(f.id));
@@ -2107,7 +2126,7 @@
         container.innerHTML = picks.map(f => {
           const fav = isFavorite(f.id);
           return `
-          <button type="button" data-library-add="${f.id}" title="P ${f.protein}g · C ${f.carbs}g · F ${f.fat}g (${escapeHtml(f.serving)})"
+          <button type="button" data-library-add="${escapeHtml(f.id)}" title="P ${f.protein}g · C ${f.carbs}g · F ${f.fat}g (${escapeHtml(f.serving)})"
             class="text-xs font-medium px-2.5 py-1.5 rounded-lg transition border ${fav ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-50 border-zinc-700' : 'bg-zinc-800 hover:bg-zinc-700 hover:text-white text-zinc-200 border-transparent hover:border-zinc-700'}">
             ${fav ? '<span class="text-zinc-100 mr-0.5">★</span>' : '+ '}${escapeHtml(f.name.split('(')[0].trim())} <span class="${fav ? 'text-zinc-300' : 'text-zinc-500'}">${f.calories}</span>
           </button>
@@ -2132,7 +2151,7 @@
         const q = state.libraryQuery.trim().toLowerCase();
         const filtered = FOOD_LIBRARY.filter(f => {
           const matchCat = state.libraryCategory === 'All' || f.category === state.libraryCategory;
-          const matchQuery = !q || f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q);
+          const matchQuery = !q || f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q) || (f.aliases && f.aliases.toLowerCase().includes(q));
           return matchCat && matchQuery;
         });
 
@@ -2163,7 +2182,7 @@
               <div class="flex items-start justify-between gap-2">
                 <h4 class="text-sm font-bold text-zinc-50 leading-snug">${escapeHtml(f.name)}</h4>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-toggle-fav="${f.id}" aria-label="${fav ? 'Remove from Saved Food' : 'Add to Saved Food'}" title="${fav ? 'Remove from Saved Food' : 'Save to Saved Food'}"
+                  <button type="button" data-toggle-fav="${escapeHtml(f.id)}" aria-label="${fav ? 'Remove from Saved Food' : 'Add to Saved Food'}" title="${fav ? 'Remove from Saved Food' : 'Save to Saved Food'}"
                     class="p-1 rounded-lg transition ${fav ? 'text-zinc-100 bg-zinc-800/80 hover:bg-zinc-700/70' : 'text-zinc-400 hover:text-white hover:bg-zinc-700'}">
                     <i data-lucide="star" class="w-4 h-4 ${fav ? 'fill-zinc-100' : ''}"></i>
                   </button>
@@ -2177,7 +2196,7 @@
                 <span class="text-zinc-100">F ${fat}g</span>
               </div>
             </div>
-            <button type="button" data-library-add-full="${f.id}"
+            <button type="button" data-library-add-full="${escapeHtml(f.id)}"
               class="mt-3.5 w-full py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition flex items-center justify-center gap-1.5">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>Add ${mult !== 1 ? `(${mult}×)` : 'to Meal'}
             </button>
@@ -2255,7 +2274,7 @@
               <div class="flex items-start justify-between gap-2">
                 <h4 class="text-sm font-bold text-zinc-50 leading-snug">${escapeHtml(f.name)}</h4>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-toggle-fav="${f.id}" aria-label="Remove from Saved Food" title="Remove from Saved Food"
+                  <button type="button" data-toggle-fav="${escapeHtml(f.id)}" aria-label="Remove from Saved Food" title="Remove from Saved Food"
                     class="p-1 rounded-lg text-zinc-100 bg-zinc-800/80 hover:bg-zinc-700 hover:text-white transition">
                     <i data-lucide="star" class="w-4 h-4 fill-zinc-100"></i>
                   </button>
@@ -2269,7 +2288,7 @@
                 <span class="text-zinc-100">F ${fat}g</span>
               </div>
             </div>
-            <button type="button" data-saved-add="${f.id}"
+            <button type="button" data-saved-add="${escapeHtml(f.id)}"
               class="mt-3.5 w-full py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition flex items-center justify-center gap-1.5">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>Add ${mult !== 1 ? `(${mult}×)` : 'to Meal'}
             </button>
@@ -2346,7 +2365,7 @@
         const q = (document.getElementById('recipeFoodSearch')?.value || '').trim().toLowerCase();
         let matches;
         if (q) {
-          matches = FOOD_LIBRARY.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)).slice(0, 30);
+          matches = FOOD_LIBRARY.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q) || (f.aliases && f.aliases.toLowerCase().includes(q))).slice(0, 30);
         } else {
           // Show starred foods first, then popular recipe-building staples (oats, milk, yogurt, whey, fruit, seeds)
           const favFoods = (state.favorites || []).map(id => FOOD_LIBRARY.find(f => f.id === id)).filter(Boolean);
@@ -2368,7 +2387,7 @@
                 <p class="text-xs font-bold text-zinc-100 truncate">${fav ? '<span class="text-zinc-100 mr-1">★</span>' : ''}${escapeHtml(f.name)}</p>
                 <p class="text-[11px] text-zinc-500">${escapeHtml(f.serving)} · <span class="text-zinc-50 font-semibold">${f.calories} kcal</span> · P ${f.protein}g · C ${f.carbs}g · F ${f.fat}g</p>
               </div>
-              <button type="button" data-recipe-pick="${f.id}"
+              <button type="button" data-recipe-pick="${escapeHtml(f.id)}"
                 class="shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-100 hover:text-zinc-950 text-xs font-semibold transition">
                 + Add
               </button>
@@ -2477,15 +2496,15 @@
                 </div>
               </div>
               <div class="mt-3.5 flex items-center gap-2">
-                <button type="button" data-recipe-log="${r.id}"
+                <button type="button" data-recipe-log="${escapeHtml(r.id)}"
                   class="flex-1 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition flex items-center justify-center gap-1.5">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i>Log ${mult !== 1 ? `(${mult}×)` : 'Recipe'}
                 </button>
-                <button type="button" data-recipe-edit="${r.id}" aria-label="Edit recipe" title="Edit recipe"
+                <button type="button" data-recipe-edit="${escapeHtml(r.id)}" aria-label="Edit recipe" title="Edit recipe"
                   class="p-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800 transition">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 </button>
-                <button type="button" data-recipe-delete="${r.id}" aria-label="Delete recipe" title="Delete recipe"
+                <button type="button" data-recipe-delete="${escapeHtml(r.id)}" aria-label="Delete recipe" title="Delete recipe"
                   class="p-2 rounded-lg border border-zinc-800 text-zinc-500 hover:text-white hover:bg-zinc-700 transition">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
@@ -2773,8 +2792,8 @@
           const tooltip = `${key} - ${hasLogs ? `${cal.toLocaleString()} kcal` : 'No food'} · ${hasSteps ? `${steps.toLocaleString()} steps` : '0 steps'}`;
 
           cells += `
-            <button type="button" data-cal-date="${key}" title="${tooltip}"
-              class="relative ${heightCls} rounded-xl border text-xs font-bold flex flex-col items-center justify-center transition ${colorCls} ${ringCls}">
+            <button type="button" data-cal-date="${escapeHtml(key)}" title="${escapeHtml(tooltip)}"
+              class="relative w-full min-w-0 ${heightCls} rounded-xl border text-xs font-bold flex flex-col items-center justify-center transition ${colorCls} ${ringCls}">
               ${todayDot}
               <span class="leading-tight">${dayNum}</span>
               ${subHtml}
@@ -2847,6 +2866,7 @@
         } else if (tabName === 'analytics') {
           renderAnalytics();
         }
+        if (typeof updateMobileFabVisibility === 'function') updateMobileFabVisibility();
         if (window.lucide) lucide.createIcons();
       }
 
@@ -2965,7 +2985,7 @@
       document.getElementById('viewSavedFoodBtn').addEventListener('click', () => switchTab('saved'));
       function jumpToAddFoodForm() {
         switchTab('log');
-        const form = document.getElementById('addFoodForm');
+        const form = document.getElementById('foodForm');
         const input = document.getElementById('foodName');
         if (form) {
           form.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2977,7 +2997,34 @@
 
       document.getElementById('scrollAddBtn').addEventListener('click', jumpToAddFoodForm);
       const mobileAddFoodFab = document.getElementById('mobileAddFoodFab');
-      if (mobileAddFoodFab) mobileAddFoodFab.addEventListener('click', jumpToAddFoodForm);
+      let isFoodFormInView = false;
+      function updateMobileFabVisibility() {
+        if (!mobileAddFoodFab) return;
+        const anyModalOpen = ['goalsModal', 'shortcutModal', 'calendarModal', 'scannerModal', 'quickAddConfirmModal', 'confirmModal', 'restoreConfirmModal']
+          .some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+        const shouldHide = state.activeTab !== 'log' || isFoodFormInView || anyModalOpen;
+        mobileAddFoodFab.classList.toggle('hidden', shouldHide);
+      }
+      if (mobileAddFoodFab) {
+        mobileAddFoodFab.addEventListener('click', jumpToAddFoodForm);
+        const foodFormEl = document.getElementById('foodForm');
+        if (foodFormEl && typeof IntersectionObserver !== 'undefined') {
+          const fabObserver = new IntersectionObserver((entries) => {
+            isFoodFormInView = Boolean(entries[0] && entries[0].isIntersecting);
+            updateMobileFabVisibility();
+          }, { threshold: 0.15 });
+          fabObserver.observe(foodFormEl);
+        }
+        window.addEventListener('scroll', () => {
+          if (!foodFormEl) return;
+          const rect = foodFormEl.getBoundingClientRect();
+          isFoodFormInView = rect.top < window.innerHeight && rect.bottom > 80;
+          updateMobileFabVisibility();
+        }, { passive: true });
+      }
 
       // Meal Type Pills
       document.getElementById('mealTypeGroup').addEventListener('click', (e) => {
@@ -3537,13 +3584,84 @@
         modal.classList.remove('flex');
       }
 
+      function toNullableNum(val) {
+        if (val === null || val === undefined || val === '') return null;
+        const num = Number(val);
+        if (!Number.isFinite(num) || num < 0) return null;
+        return num;
+      }
+
+      function roundNullable1(val) {
+        return val === null ? null : Number(val.toFixed(1));
+      }
+
+      function roundNullableInt(val) {
+        return val === null ? null : Math.round(val);
+      }
+
+      function hasAnyNutrition(prod) {
+        if (!prod) return false;
+        return prod.calories !== null || prod.protein !== null || prod.carbs !== null || prod.fat !== null;
+      }
+
+      function hasCompleteNutrition(prod) {
+        if (!prod) return false;
+        return prod.calories !== null && prod.protein !== null && prod.carbs !== null && prod.fat !== null;
+      }
+
+      function isAllZeroNutrition(prod) {
+        if (!prod) return false;
+        return prod.calories === 0 && prod.protein === 0 && prod.carbs === 0 && prod.fat === 0;
+      }
+
+      function inferFoodPrepState(name, serving = '') {
+        const text = `${name || ''} ${serving || ''}`.toLowerCase();
+        if (/\b(cooked|boiled|steamed|fried|roasted|baked|grilled|sauteed|sautéed|braised|stewed|poached|scrambled|canned|prepared|ready[- ]to[- ]eat|curry|masala|tadka|sabzi)\b/.test(text)) {
+          return 'Cooked / Prepared';
+        }
+        if (/\b(raw|dry|dried|uncooked|unpolished|whole\s+grain|flour|atta|besan|powder|mix|rolled\s+oats|oats|dal|chana|lentil|lentils|beans|peas|seeds|nuts|dry\s+fruits)\b/.test(text)) {
+          return 'Dry / Uncooked';
+        }
+        return 'Standard / Packaged';
+      }
+
+      function parseServingWeightInGramsOrMl(servingSize, servingQuantity, servingQuantityUnit) {
+        const rawStr = String(servingSize || '').trim();
+        const match = rawStr.match(/(\d+(?:\.\d+)?)\s*(g|gm|gms|gram|grams|ml|milliliter|milliliters)\b/i);
+        if (match) {
+          const amount = Number(match[1]);
+          const uRaw = match[2].toLowerCase();
+          const unit = uRaw.startsWith('ml') || uRaw.startsWith('milliliter') ? 'ml' : 'g';
+          if (Number.isFinite(amount) && amount > 0) {
+            return { amount, unit, label: rawStr || `${amount}${unit}` };
+          }
+        }
+        const qty = toNullableNum(servingQuantity);
+        const qUnitRaw = String(servingQuantityUnit || '').trim().toLowerCase();
+        if (qty !== null && qty > 0 && (qUnitRaw === 'g' || qUnitRaw === 'gm' || qUnitRaw === 'ml')) {
+          const unit = qUnitRaw === 'ml' ? 'ml' : 'g';
+          return { amount: qty, unit, label: rawStr || `${qty}${unit}` };
+        }
+        return null;
+      }
+
       function upsertFoodIntoDatabase({ name, barcode, calories, protein, carbs, fat, serving, category = 'Scanned Foods' }) {
         if (!Array.isArray(state.customFoods)) state.customFoods = [];
-        const cleanName = name.trim();
-        const p = Number((Number(protein) || 0).toFixed(1));
-        const c = Number((Number(carbs) || 0).toFixed(1));
-        const f = Number((Number(fat) || 0).toFixed(1));
-        const kcal = Math.round(Number(calories) || (p * 4 + c * 4 + f * 9));
+        const cleanName = String(name || '').trim();
+        const pVal = toNullableNum(protein);
+        const cVal = toNullableNum(carbs);
+        const fVal = toNullableNum(fat);
+        let kcalVal = toNullableNum(calories);
+        if (kcalVal === null && pVal !== null && cVal !== null && fVal !== null) {
+          kcalVal = Math.round(pVal * 4 + cVal * 4 + fVal * 9);
+        }
+        if (!cleanName || pVal === null || cVal === null || fVal === null || kcalVal === null) {
+          throw new Error('Cannot save food with missing nutrition values.');
+        }
+        const p = Number(pVal.toFixed(1));
+        const c = Number(cVal.toFixed(1));
+        const f = Number(fVal.toFixed(1));
+        const kcal = Math.round(kcalVal);
         const srv = (serving || '100g').trim();
 
         let existing = barcode ? state.customFoods.find(x => x.barcode === barcode) : null;
@@ -3604,20 +3722,105 @@
         showScannerStep('found');
       }
 
-      function showNotFoundFlow(barcode) {
+      function clearMacroHighlights() {
+        ['saveFoodP', 'saveFoodC', 'saveFoodF', 'saveFoodCal'].forEach(id => {
+          document.getElementById(id).classList.remove('border-rose-500');
+        });
+      }
+
+      function highlightMissingMacroInputs() {
+        const ids = ['saveFoodP', 'saveFoodC', 'saveFoodF', 'saveFoodCal'];
+        let firstMissing = null;
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          const isBlank = el.value.trim() === '' || !Number.isFinite(Number(el.value)) || Number(el.value) < 0;
+          el.classList.toggle('border-rose-500', isBlank);
+          if (isBlank && !firstMissing) firstMissing = el;
+        });
+        return firstMissing;
+      }
+
+      function openManualEntryWithProduct(prod, mode = 'notfound') {
+        const barcode = prod?.barcode || '';
         currentScannedBarcode = barcode;
         document.getElementById('notFoundBarcodeText').textContent = barcode ? `(${barcode})` : '';
-        document.getElementById('coverProductNameInput').value = '';
-        document.getElementById('saveFoodNameInput').value = '';
-        document.getElementById('saveFoodServingInput').value = '100g';
-        document.getElementById('saveFoodP').value = '0';
-        document.getElementById('saveFoodC').value = '0';
-        document.getElementById('saveFoodF').value = '0';
-        document.getElementById('saveFoodCal').value = '0';
+
+        const titleEl = document.getElementById('notFoundBannerTitle');
+        const descEl = document.getElementById('notFoundBannerDesc');
+        if (mode === 'no_nutrition') {
+          titleEl.textContent = 'Product found, but nutrition is missing';
+          descEl.textContent = 'Searching Open Food Facts and USDA by product name. Pick a match below or enter the values manually.';
+        } else if (mode === 'partial') {
+          titleEl.textContent = 'Partial nutrition found';
+          descEl.textContent = 'Some nutrition values are missing. Please fill in the highlighted blank fields before saving or logging.';
+        } else if (mode === 'all_zero') {
+          titleEl.textContent = 'Previously saved with all zeros';
+          descEl.textContent = 'We re-checked this barcode. Confirm 0 if it is a zero-calorie drink, or pick/enter the real nutrition below.';
+        } else {
+          titleEl.textContent = 'Not in database yet';
+          descEl.textContent = 'Take or upload a photo of the front cover, search the web for its nutrition info, and save it to your database for future scans.';
+        }
+
+        const nameVal = prod?.name || '';
+        document.getElementById('coverProductNameInput').value = nameVal;
+        document.getElementById('saveFoodNameInput').value = nameVal;
+        document.getElementById('saveFoodServingInput').value = prod?.serving || '100g';
+
+        const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(nameVal || 'food')}+nutrition+facts`;
+        const googleLinkEl = document.getElementById('googleNutritionLink');
+        if (googleLinkEl) googleLinkEl.href = googleUrl;
+
+        const pEl = document.getElementById('saveFoodP');
+        const cEl = document.getElementById('saveFoodC');
+        const fEl = document.getElementById('saveFoodF');
+        const calEl = document.getElementById('saveFoodCal');
+
+        pEl.value = (prod && prod.protein !== null && prod.protein !== undefined) ? String(prod.protein) : '';
+        cEl.value = (prod && prod.carbs !== null && prod.carbs !== undefined) ? String(prod.carbs) : '';
+        fEl.value = (prod && prod.fat !== null && prod.fat !== undefined) ? String(prod.fat) : '';
+        calEl.value = (prod && prod.calories !== null && prod.calories !== undefined) ? String(prod.calories) : '';
+        calEl.dataset.autoCalc = calEl.value === '' ? 'true' : 'false';
+
+        clearMacroHighlights();
+        if (mode === 'partial') {
+          highlightMissingMacroInputs();
+        }
+
+        const prev = document.getElementById('coverPhotoPreview');
+        if (prod?.imageUrl) {
+          currentCoverDataUrl = prod.imageUrl;
+          prev.src = prod.imageUrl;
+          prev.classList.remove('hidden');
+          document.getElementById('ocrCoverBtn').classList.remove('hidden');
+        } else {
+          currentCoverDataUrl = '';
+          prev.src = '';
+          prev.classList.add('hidden');
+          document.getElementById('ocrCoverBtn').classList.add('hidden');
+        }
+
         document.getElementById('webSearchResults').classList.add('hidden');
         document.getElementById('webSearchResults').innerHTML = '';
         setScannerStatus('');
         showScannerStep('notfound');
+      }
+
+      function showNotFoundFlow(barcode) {
+        openManualEntryWithProduct({ barcode, name: '', serving: '100g', protein: null, carbs: null, fat: null, calories: null, imageUrl: '' }, 'notfound');
+      }
+
+      function extractOffEnergyKcal(nutriments, suffix) {
+        const kcal = toNullableNum(nutriments['energy-kcal' + suffix]);
+        if (kcal !== null) return Math.round(kcal);
+        const kj = toNullableNum(nutriments['energy-kj' + suffix]);
+        if (kj !== null) return Math.round(kj / 4.184);
+        const rawEnergy = toNullableNum(nutriments['energy' + suffix]);
+        if (rawEnergy !== null) {
+          const unit = String(nutriments['energy_unit'] || '').toLowerCase();
+          if (unit === 'kcal') return Math.round(rawEnergy);
+          return Math.round(rawEnergy / 4.184);
+        }
+        return null;
       }
 
       function parseOpenFoodFactsProduct(p, fallbackBarcode = '') {
@@ -3627,23 +3830,61 @@
         const fullName = rawName
           ? (brand && !rawName.toLowerCase().includes(brand.toLowerCase()) ? `${brand} ${rawName}` : rawName)
           : (brand || 'Packaged Food');
-        const protein = Number((Number(n.proteins_100g) || 0).toFixed(1));
-        const carbs = Number((Number(n.carbohydrates_100g) || 0).toFixed(1));
-        const fat = Number((Number(n.fat_100g) || 0).toFixed(1));
-        const rawKcal = n['energy-kcal_100g'];
-        const parsedKcal = (rawKcal !== undefined && rawKcal !== null && rawKcal !== '') ? Number(rawKcal) : NaN;
-        const calories = (Number.isFinite(parsedKcal) && parsedKcal >= 0)
-          ? Math.round(parsedKcal)
-          : Math.round(protein * 4 + carbs * 4 + fat * 9);
+
+        const srvInfo = parseServingWeightInGramsOrMl(p.serving_size, p.serving_quantity, p.serving_quantity_unit);
+
+        let protein = roundNullable1(toNullableNum(n.proteins_100g));
+        let carbs = roundNullable1(toNullableNum(n.carbohydrates_100g));
+        let fat = roundNullable1(toNullableNum(n.fat_100g));
+        let calories = extractOffEnergyKcal(n, '_100g');
+
+        const has100g = protein !== null || carbs !== null || fat !== null || calories !== null;
+        let serving = (srvInfo && srvInfo.unit === 'ml') || /\bml\b/i.test(String(p.quantity || '')) ? '100ml' : '100g';
+
+        if (has100g) {
+          if (srvInfo) {
+            const factor = 100 / srvInfo.amount;
+            if (protein === null) {
+              const ps = toNullableNum(n.proteins_serving);
+              if (ps !== null) protein = roundNullable1(ps * factor);
+            }
+            if (carbs === null) {
+              const cs = toNullableNum(n.carbohydrates_serving);
+              if (cs !== null) carbs = roundNullable1(cs * factor);
+            }
+            if (fat === null) {
+              const fs = toNullableNum(n.fat_serving);
+              if (fs !== null) fat = roundNullable1(fs * factor);
+            }
+            if (calories === null) {
+              const ks = extractOffEnergyKcal(n, '_serving');
+              if (ks !== null) calories = Math.round(ks * factor);
+            }
+          }
+        } else if (srvInfo) {
+          protein = roundNullable1(toNullableNum(n.proteins_serving));
+          carbs = roundNullable1(toNullableNum(n.carbohydrates_serving));
+          fat = roundNullable1(toNullableNum(n.fat_serving));
+          calories = extractOffEnergyKcal(n, '_serving');
+          if (protein !== null || carbs !== null || fat !== null || calories !== null) {
+            serving = srvInfo.label;
+          }
+        }
+
+        if (calories === null && protein !== null && carbs !== null && fat !== null) {
+          calories = Math.round(protein * 4 + carbs * 4 + fat * 9);
+        }
+
         return {
           name: fullName,
           barcode: p.code || fallbackBarcode,
-          serving: '100g',
+          serving,
           calories,
           protein,
           carbs,
           fat,
-          imageUrl: p.image_front_small_url || p.image_small_url || ''
+          imageUrl: p.image_front_small_url || p.image_small_url || '',
+          prepState: inferFoodPrepState(fullName, serving)
         };
       }
 
@@ -3661,40 +3902,69 @@
 
       function parseUsdaFoodItem(item, fallbackBarcode = '') {
         const nuts = Array.isArray(item.foodNutrients) ? item.foodNutrients : [];
-        const getNut = (num, nameFrag) => {
-          const hit = nuts.find(n => String(n.nutrientNumber) === num || (n.nutrientName || '').toLowerCase().includes(nameFrag));
-          return hit ? Number(hit.value) || 0 : 0;
+        const getNut = (num, id, nameFrag) => {
+          const hit = nuts.find(n => String(n.nutrientNumber) === num || Number(n.nutrientId) === id || (n.nutrientName || '').toLowerCase().includes(nameFrag));
+          return hit ? toNullableNum(hit.value) : null;
         };
-        const protein = Number(getNut('203', 'protein').toFixed(1));
-        const carbs = Number(getNut('205', 'carbohydrate').toFixed(1));
-        const fat = Number(getNut('204', 'total lipid').toFixed(1));
-        const energyHit = nuts.find(n => {
+        let protein = roundNullable1(getNut('203', 1003, 'protein'));
+        let carbs = roundNullable1(getNut('205', 1005, 'carbohydrate'));
+        let fat = roundNullable1(getNut('204', 1004, 'total lipid'));
+
+        const kcalHit = nuts.find(n => {
           const unit = String(n.unitName || '').toLowerCase();
           const num = String(n.nutrientNumber || '');
+          const nid = Number(n.nutrientId || 0);
           const nName = String(n.nutrientName || '').toLowerCase();
-          if (unit === 'kj' || num === '268') return false;
-          if (num === '208') return unit === '' || unit === 'kcal';
+          if (unit === 'kj' || num === '268' || nid === 1062) return false;
+          if (num === '208' || nid === 1008) return unit === '' || unit === 'kcal';
           return nName.includes('energy') && unit === 'kcal';
         });
-        const rawUsdaKcal = (energyHit && energyHit.value !== undefined && energyHit.value !== null && energyHit.value !== '')
-          ? Number(energyHit.value)
-          : NaN;
-        const calories = (Number.isFinite(rawUsdaKcal) && rawUsdaKcal >= 0)
-          ? Math.round(rawUsdaKcal)
-          : Math.round(protein * 4 + carbs * 4 + fat * 9);
+        let calories = roundNullableInt(kcalHit ? toNullableNum(kcalHit.value) : null);
+
+        if (calories === null) {
+          const kjHit = nuts.find(n => {
+            const unit = String(n.unitName || '').toLowerCase();
+            const num = String(n.nutrientNumber || '');
+            const nid = Number(n.nutrientId || 0);
+            const nName = String(n.nutrientName || '').toLowerCase();
+            return unit === 'kj' || num === '268' || nid === 1062 || (nName.includes('energy') && unit === 'kj');
+          });
+          const kjVal = kjHit ? toNullableNum(kjHit.value) : null;
+          if (kjVal !== null) calories = Math.round(kjVal / 4.184);
+        }
+
+        let serving = '100g';
+        if (protein === null && carbs === null && fat === null && calories === null && item.labelNutrients) {
+          const sSize = toNullableNum(item.servingSize);
+          const sUnit = String(item.servingSizeUnit || '').trim().toLowerCase();
+          if (sSize !== null && sSize > 0 && (sUnit === 'g' || sUnit === 'gm' || sUnit === 'ml')) {
+            const normUnit = sUnit === 'ml' ? 'ml' : 'g';
+            serving = `${sSize}${normUnit}`;
+            protein = roundNullable1(toNullableNum(item.labelNutrients.protein?.value));
+            carbs = roundNullable1(toNullableNum(item.labelNutrients.carbohydrates?.value));
+            fat = roundNullable1(toNullableNum(item.labelNutrients.fat?.value));
+            calories = roundNullableInt(toNullableNum(item.labelNutrients.calories?.value));
+          }
+        }
+
+        if (calories === null && protein !== null && carbs !== null && fat !== null) {
+          calories = Math.round(protein * 4 + carbs * 4 + fat * 9);
+        }
+
         const brand = (item.brandOwner || item.brandName || '').trim();
         const desc = (item.description || 'Food Item').trim();
         const name = brand && !desc.toLowerCase().includes(brand.toLowerCase()) ? `${brand} ${desc}` : desc;
         return {
           name,
           barcode: item.gtinUpc || fallbackBarcode,
-          serving: '100g',
+          serving,
           calories,
           protein,
           carbs,
           fat,
           imageUrl: '',
-          sourceTag: 'USDA Web DB'
+          sourceTag: 'USDA Web DB',
+          prepState: inferFoodPrepState(name, serving)
         };
       }
 
@@ -3709,41 +3979,80 @@
 
         // 1. Check local database first (saved scanned foods & built-in barcodes)
         const localMatch = FOOD_LIBRARY.find(f => f.barcode && f.barcode === code);
+        let recheckAllZeroLocal = null;
         if (localMatch) {
-          showFoundProduct({ ...localMatch, imageUrl: '' }, 'In Your Database');
-          return;
+          if (!isAllZeroNutrition(localMatch)) {
+            showFoundProduct({ ...localMatch, imageUrl: '' }, 'In Your Database');
+            return;
+          }
+          recheckAllZeroLocal = localMatch;
+          setScannerStatus(`Previously saved with all zeros. Re-checking barcode ${code}...`);
+        } else {
+          setScannerStatus(`Searching web database for barcode ${code}...`);
         }
 
         // 2. Query Open Food Facts India -> World v2 -> Search-a-licious
-        setScannerStatus(`Searching web database for barcode ${code}...`);
-        const fields = 'code,product_name,product_name_en,generic_name,brands,nutriments,image_front_small_url,image_small_url,serving_size';
+        const fields = 'code,product_name,product_name_en,generic_name,brands,nutriments,image_front_small_url,image_small_url,serving_size,serving_quantity,serving_quantity_unit,quantity';
         const endpoints = [
           `https://in.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${fields}`,
           `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${fields}`
         ];
+        let offParsed = null;
         for (const url of endpoints) {
           try {
             const data = await fetchJsonWithTimeout(url, 7000);
             if (data && data.status === 1 && data.product && (data.product.product_name || data.product.brands)) {
-              const parsed = parseOpenFoodFactsProduct(data.product, code);
-              showFoundProduct(parsed, 'Found via Open Food Facts');
-              return;
+              offParsed = parseOpenFoodFactsProduct(data.product, code);
+              break;
             }
           } catch (err) {}
         }
 
         // 3. Fallback: Search-a-licious ElasticSearch by barcode
-        try {
-          const sData = await fetchJsonWithTimeout(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(code)}&page_size=2`, 7000);
-          const hit = (sData.hits || []).find(h => h.product_name || h.brands);
-          if (hit) {
-            const parsed = parseOpenFoodFactsProduct(hit, code);
-            showFoundProduct(parsed, 'Found via Open Food Facts');
+        if (!offParsed) {
+          try {
+            const sData = await fetchJsonWithTimeout(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(code)}&page_size=2`, 7000);
+            const hit = (sData.hits || []).find(h => h.product_name || h.brands);
+            if (hit) {
+              offParsed = parseOpenFoodFactsProduct(hit, code);
+            }
+          } catch (err) {}
+        }
+
+        if (offParsed) {
+          if (!hasAnyNutrition(offParsed)) {
+            openManualEntryWithProduct(offParsed, 'no_nutrition');
+            await searchWebForCoverFood({ autoTriggered: true });
             return;
           }
-        } catch (err) {}
+          if (!hasCompleteNutrition(offParsed)) {
+            openManualEntryWithProduct(offParsed, 'partial');
+            setScannerStatus('Some nutrition values are missing. Fill in the highlighted fields below.', true);
+            return;
+          }
+          if (recheckAllZeroLocal && isAllZeroNutrition(offParsed)) {
+            openManualEntryWithProduct({ ...offParsed, name: offParsed.name || recheckAllZeroLocal.name }, 'all_zero');
+            return;
+          }
+          showFoundProduct(offParsed, 'Found via Open Food Facts');
+          return;
+        }
 
-        // 4. Not found -> ask for cover photo & web search
+        // 4. Not found online
+        if (recheckAllZeroLocal) {
+          openManualEntryWithProduct({
+            ...recheckAllZeroLocal,
+            protein: null,
+            carbs: null,
+            fat: null,
+            calories: null,
+            imageUrl: ''
+          }, 'all_zero');
+          if (recheckAllZeroLocal.name) {
+            await searchWebForCoverFood({ autoTriggered: true });
+          }
+          return;
+        }
         showNotFoundFlow(code);
       }
 
@@ -3777,15 +4086,20 @@
         }
       }
 
-      async function searchWebForCoverFood() {
+      async function searchWebForCoverFood(options = {}) {
+        const autoTriggered = Boolean(options && options.autoTriggered);
         const query = document.getElementById('coverProductNameInput').value.trim();
         if (!query) {
-          showToast('Type the product name from the cover first', 'rose');
-          document.getElementById('coverProductNameInput').focus();
+          if (!autoTriggered) {
+            showToast('Type the product name from the cover first', 'rose');
+            document.getElementById('coverProductNameInput').focus();
+          }
           return;
         }
         const searchBtn = document.getElementById('searchWebNutritionBtn');
-        document.getElementById('saveFoodNameInput').value = query;
+        if (!document.getElementById('saveFoodNameInput').value.trim()) {
+          document.getElementById('saveFoodNameInput').value = query;
+        }
         const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}+nutrition+facts`;
         const googleLinkEl = document.getElementById('googleNutritionLink');
         if (googleLinkEl) googleLinkEl.href = googleUrl;
@@ -3797,25 +4111,207 @@
           if (window.lucide) lucide.createIcons();
         }
 
-        setScannerStatus(`Searching local & Open Food Facts for "${query}"...`);
+        setScannerStatus(`Searching Open Food Facts & USDA for "${query}"...`);
         const resultsEl = document.getElementById('webSearchResults');
         resultsEl.classList.add('hidden');
         resultsEl.innerHTML = '';
 
         const combined = [];
-        const seenNames = new Set();
+        const seenKeys = new Set();
         const pushUnique = (item) => {
-          const key = (item.name || '').toLowerCase().trim();
-          if (!key || seenNames.has(key)) return;
-          seenNames.add(key);
+          if (!item || !hasAnyNutrition(item)) return;
+          const key = `${(item.name || '').toLowerCase().trim()}__${item.sourceTag || ''}`;
+          if (!item.name || seenKeys.has(key)) return;
+          seenKeys.add(key);
+          if (!item.prepState) item.prepState = inferFoodPrepState(item.name, item.serving);
           combined.push(item);
         };
 
+        const isCookedOrProcessedQuery = /\b(cooked|boiled|steamed|fried|roasted|baked|grilled|sauteed|sautéed|canned|curry|masala|sabzi|tadka|pickle|achaar|jam|chips|biscuit|biscuits|cookie|cookies|rusk|noodle|noodles|pasta|bread|bun|burger|pizza|cake|pastry|brownie|muffin|choco|chocolate|cocoa|fill|fills|filled|cream|creme|milkshake|shake|smoothie|drink|drinks|beverage|beverages|nectar|soda|cola|juice|oil|oils|chunk|chunks|oat|oats|oatmeal|muesli|granola|cornflakes|bar|wafer|snack|snacks|namkeen|bhujia|mixture|ice\s*cream|halwa|ladoo|barfi|gulab|paneer\s+tikka|samosa|pakora|dosa|idli|vada|paratha|roti|naan|biryani|pulao|khichdi|ketchup|sauce|mayonnaise|mayo|chutney|dip|dressing|syrup|spread|soup|instant|premix|cheese|butter|ghee|protein\s+powder|whey|supplement)\b/i.test(query);
+
         try {
-          // 1. Instant fuzzy match against built-in FOOD_LIBRARY
+          // 0. Official ICMR-NIN IFCT 2017 raw food match FIRST (never for cooked or processed products)
           const tokens = query.toLowerCase().split(/\s+/).filter(t => t.length >= 2);
+          const ifctList = (typeof IFCT_FOODS !== 'undefined' && Array.isArray(IFCT_FOODS)) ? IFCT_FOODS : [];
+          if (!isCookedOrProcessedQuery && ifctList.length > 0) {
+            const singularizeIfctWord = (w) => {
+              if (!w || w.length <= 3) return w;
+              if (w === 'leaves') return 'leaf';
+              if (w === 'halves') return 'half';
+              if (w.endsWith('ies') && w.length > 4) return w.slice(0, -3) + 'y';
+              if (w.endsWith('oes') && w.length > 4) return w.slice(0, -2);
+              if (/(?:shes|ches|xes|zes|sses)$/.test(w)) return w.slice(0, -2);
+              if (w.endsWith('s') && !/(?:ss|us|is)$/.test(w)) return w.slice(0, -1);
+              return w;
+            };
+            const tokenizeIfctWords = (text) => String(text || '')
+              .toLowerCase()
+              .split(/[^a-z0-9]+/)
+              .filter(w => w.length >= 2 && !/^\d+(?:g|gm|gms|kg|ml|l|oz|lb)?$/.test(w))
+              .map(singularizeIfctWord);
+
+            const IFCT_IGNORE_WORDS = new Set([
+              'organic','unpolished','polished','premium','natural','pure','fresh','raw','dry','dried','whole','flour',
+              'split','washed','dhuli','sabut','chilka','desi','indian','farm','classic','royal','super','special',
+              'gold','silver','select','choice','best','fine','coarse','stone','ground','milled','grade','certified',
+              'handpicked','traditional','authentic','original','regular','extra','long','short','medium','aged',
+              'daily','everyday','pack','pouch','box','jar','bag','combo','value','saver','basmati','sona','masoori',
+              'kolam','ponni','ambemohar','gobindobhog','sharbati','chakki','mp','himalayan','kashmiri','california',
+              'mamra','gurbandi','iranian','afghani','american','non','gmo','gluten','free','high','protein','rich',
+              'healthy','quality','size','mini','jumbo','king','queen','deluxe','supreme','ultra','lite','light',
+              'low','fat','no','added','sugar','salt','unsalted','plain','unroasted','unsweetened','product','food',
+              'tata','sampann','mantra','aashirvaad','fortune','daawat','india','gate','kohinoor','tattva','pro',
+              'nature','bb','bigbasket','vedaka','amazon','solimo','reliance','good','life','patanjali','rajdhani',
+              'shakti','bhog','pillsbury','annapurna','safal','mother','dairy','amul','nutrela','saffola','sundrop',
+              'dhara','catch','everest','mdh','badshah','mtr','eastern','suhana','ramdev','haldiram','bikano',
+              'happilo','farmley','nutraj','tulsi','rostaa','wonderful','alpino','pintola','myfitness','yoga',
+              'true','element','bagrry','quaker','kellogg','disano','borge','del','monte','keya','snapin','urban',
+              'platter','two','brother','consciou','jiwa','slurrp','nourish','kapiva','sri','dabur','baidyanath',
+              'zandu','fresho','premia','spencer','more','jiomart','blinkit','zepto','swiggy','instamart',
+              'natureland','praakritik','swastik','ganesh','laxmi','deep','swad','bliss','tree','earth','origin',
+              'sattvik','vedic','brand'
+            ].map(singularizeIfctWord));
+
+            const IFCT_COLOR_SHAPE_WORDS = new Set([
+              'dark','light','pale','deep','bright','red','green','yellow','blue','purple','violet','pink',
+              'white','black','brown','golden','maroon','long','short','round','oval','flat','thin','thick',
+              'elongate','elongated','small','big','large','medium','tiny','giant','jagged','smooth','rough','spined'
+            ].map(singularizeIfctWord));
+
+            const IFCT_GENERIC_WORDS = new Set([
+              'dal','dhal','daal','dail','gram','bean','pea','seed','nut','oil','leaf','fruit','root','spice',
+              'pulse','lentil','millet','cereal','grain','vegetable','veg','powder','flake','puffed','parboiled',
+              'tender','mature','sweet','bitter','wild',
+              ...IFCT_COLOR_SHAPE_WORDS
+            ].map(singularizeIfctWord));
+
+            const IFCT_SYNONYM_MAP = new Map();
+            [
+              ['toor','tur','tuvar','tuver','arhar'],
+              ['moong','mung','mug','moog'],
+              ['urad','udad','udid','ulundu','minapa','uzhunnu'],
+              ['masoor','masur','musur'],
+              ['chana','channa','chola'],
+              ['rajma','rajmah'],
+              ['lobia','chawli','cowpea','karamani'],
+              ['dal','dhal','daal','dail'],
+              ['ragi','nachni','mandwa','kelvaragu'],
+              ['bajra','bajri','kambu'],
+              ['jowar','jwari','sorghum','cholam'],
+              ['poha','pohe','aval','avalakki','chira'],
+              ['suji','sooji','rava','semolina']
+            ].forEach(group => {
+              const norm = group.map(singularizeIfctWord);
+              norm.forEach(w => IFCT_SYNONYM_MAP.set(w, norm));
+            });
+            // One-way Indian-to-English synonyms so "almond" doesn't pull unrelated "badam" aliases
+            [
+              ['badam', ['badam','almond']],
+              ['kaju', ['kaju','cashew']],
+              ['akhrot', ['akhrot','walnut']],
+              ['kishmish', ['kishmish','raisin']],
+              ['pista', ['pista','pistachio']],
+              ['haldi', ['haldi','turmeric']],
+              ['jeera', ['jeera','zira','cumin']],
+              ['zira', ['jeera','zira','cumin']],
+              ['dhania', ['dhania','coriander']],
+              ['peanut', ['peanut','ground']],
+              ['groundnut', ['groundnut','ground']],
+              ['moongfali', ['moongfali','ground']],
+              ['mungfali', ['mungfali','ground']],
+              ['shengdana', ['shengdana','ground']],
+              ['flax', ['flax','linseed']],
+              ['flaxseed', ['flaxseed','linseed']],
+              ['alsi', ['alsi','linseed']]
+            ].forEach(([k, vals]) => IFCT_SYNONYM_MAP.set(singularizeIfctWord(k), vals.map(singularizeIfctWord)));
+
+            if (!window.__ifctSearchCache) {
+              const entries = ifctList.map(item => {
+                const nameWords = new Set(tokenizeIfctWords(item.name));
+                const aliasWords = new Set(tokenizeIfctWords(item.aliases || ''));
+                const allWords = new Set([...nameWords, ...aliasWords]);
+                return { item, nameWords, aliasWords, allWords };
+              });
+              const vocab = new Set();
+              entries.forEach(e => e.allWords.forEach(w => vocab.add(w)));
+              IFCT_SYNONYM_MAP.forEach((_, k) => vocab.add(k));
+              window.__ifctSearchCache = { entries, vocab };
+            }
+
+            const { entries: ifctEntries, vocab: ifctVocab } = window.__ifctSearchCache;
+            const normalizedIfctQuery = query.replace(/\bflax\s+seeds?\b/gi, 'flaxseed');
+            const rawTokens = tokenizeIfctWords(normalizedIfctQuery);
+            const rawTokenSet = new Set(rawTokens);
+            const nonIgnored = rawTokens.filter(t => !IFCT_IGNORE_WORDS.has(t));
+            const knownTokens = [...new Set(nonIgnored.filter(t => ifctVocab.has(t)))];
+            const onlyColorOrShape = knownTokens.length > 0 && knownTokens.every(t => IFCT_COLOR_SHAPE_WORDS.has(t));
+            const hasSpecific = knownTokens.some(t => !IFCT_GENERIC_WORDS.has(t));
+            const skipAmbiguousGeneric = !hasSpecific && knownTokens.length === 1 && nonIgnored.length > knownTokens.length;
+
+            if (knownTokens.length > 0 && !onlyColorOrShape && !skipAmbiguousGeneric) {
+              const wantsFlake = rawTokenSet.has('flake') || rawTokenSet.has('poha') || rawTokenSet.has('pohe') || rawTokenSet.has('aval') || rawTokenSet.has('chira');
+              const wantsPuffed = rawTokenSet.has('puffed') || rawTokenSet.has('murmura') || rawTokenSet.has('muri') || rawTokenSet.has('pori');
+              const wantsParboiled = rawTokenSet.has('parboiled') || rawTokenSet.has('usna') || rawTokenSet.has('idli');
+              const qLower = query.toLowerCase().trim();
+
+              const ifctScored = [];
+              for (const entry of ifctEntries) {
+                const allMatched = knownTokens.every(t => {
+                  const variants = IFCT_SYNONYM_MAP.get(t) || [t];
+                  return variants.some(v => entry.allWords.has(v));
+                });
+                if (!allMatched) continue;
+
+                if (!hasSpecific) {
+                  const allInName = knownTokens.every(t => {
+                    const variants = IFCT_SYNONYM_MAP.get(t) || [t];
+                    return variants.some(v => entry.nameWords.has(v));
+                  });
+                  if (!allInName) continue;
+                }
+
+                if (entry.nameWords.has('rice')) {
+                  if (entry.nameWords.has('flake') && !wantsFlake) continue;
+                  if (entry.nameWords.has('puffed') && !wantsPuffed) continue;
+                  if (entry.nameWords.has('parboiled') && !wantsParboiled) continue;
+                }
+
+                let score = 0;
+                knownTokens.forEach(t => {
+                  const variants = IFCT_SYNONYM_MAP.get(t) || [t];
+                  score += variants.some(v => entry.nameWords.has(v)) ? 4 : 2;
+                });
+                if (rawTokenSet.has('whole') && entry.nameWords.has('whole')) score += 2;
+                if (rawTokenSet.has('flour') && entry.nameWords.has('flour')) score += 2;
+                if (rawTokenSet.has('dal') && entry.nameWords.has('dal')) score += 3;
+                if (rawTokenSet.has('raw') && entry.nameWords.has('raw')) score += 1;
+                if (entry.nameWords.has('raw') && entry.nameWords.has('milled') && !rawTokenSet.has('brown')) score += 2;
+                if (rawTokenSet.has('brown') && entry.nameWords.has('brown')) score += 3;
+                const aliasList = (entry.item.aliases || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+                if (entry.item.name.toLowerCase() === qLower || aliasList.includes(qLower)) score += 5;
+
+                ifctScored.push({ item: entry.item, score });
+              }
+
+              ifctScored.sort((a, b) => b.score - a.score).slice(0, 5).forEach(({ item }) => pushUnique({
+                name: item.name,
+                barcode: currentScannedBarcode,
+                serving: '100g raw',
+                calories: item.calories,
+                protein: item.protein,
+                carbs: item.carbs,
+                fat: item.fat,
+                imageUrl: '',
+                sourceTag: 'IFCT 2017, raw, per 100g',
+                prepState: 'Dry / Uncooked'
+              }));
+            }
+          }
+
+          // 1. Instant fuzzy match against built-in FOOD_LIBRARY (skip all-zero items unless legitimate)
+
           if (tokens.length > 0) {
-            const scored = FOOD_LIBRARY.map(f => {
+            const scored = FOOD_LIBRARY.filter(f => !String(f.id || '').startsWith('ifct_') && (!f.barcode || f.barcode !== currentScannedBarcode || !isAllZeroNutrition(f))).map(f => {
               const hay = (f.name + ' ' + f.category).toLowerCase();
               const hits = tokens.filter(t => hay.includes(t)).length;
               return { f, hits };
@@ -3831,34 +4327,35 @@
               carbs: f.carbs,
               fat: f.fat,
               imageUrl: '',
-              sourceTag: 'Built-in DB'
+              sourceTag: 'Built-in DB',
+              prepState: inferFoodPrepState(f.name, f.serving)
             }));
           }
 
-          // 2. Online search requires internet
+          // 2. Online search requires internet: query BOTH Open Food Facts and USDA FoodData Central
           let webReached = false;
           let usdaRateLimited = false;
           const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
 
           if (isOnline) {
-            // Open Food Facts search with short 4-second timeout
-            try {
-              const offUrl = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(query)}&page_size=6`;
-              const data = await fetchJsonWithTimeout(offUrl, 4000);
-              webReached = true;
-              const hits = (data.hits || []).filter(p => p.product_name || p.brands);
-              hits.forEach(p => {
-                const parsed = parseOpenFoodFactsProduct(p, currentScannedBarcode);
-                parsed.sourceTag = 'Open Food Facts';
-                pushUnique(parsed);
-              });
-            } catch (err) {}
+            const offPromise = (async () => {
+              try {
+                const offUrl = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(query)}&page_size=6`;
+                const data = await fetchJsonWithTimeout(offUrl, 5000);
+                webReached = true;
+                const hits = (data.hits || []).filter(p => p.product_name || p.brands);
+                hits.forEach(p => {
+                  const parsed = parseOpenFoodFactsProduct(p, currentScannedBarcode);
+                  parsed.sourceTag = 'Open Food Facts';
+                  pushUnique(parsed);
+                });
+              } catch (err) {}
+            })();
 
-            // 3. Fast fallback: USDA FoodData Central (4s timeout) using saved device key or DEMO_KEY
-            if (combined.length < 4) {
+            const usdaPromise = (async () => {
               const apiKey = getUsdaApiKey();
               const ctrl = new AbortController();
-              const timer = setTimeout(() => ctrl.abort(), 4000);
+              const timer = setTimeout(() => ctrl.abort(), 5000);
               try {
                 const usdaUrl = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(query)}&pageSize=6`;
                 const uRes = await fetch(usdaUrl, { signal: ctrl.signal });
@@ -3879,7 +4376,9 @@
               } finally {
                 clearTimeout(timer);
               }
-            }
+            })();
+
+            await Promise.all([offPromise, usdaPromise]);
           }
 
           if (usdaRateLimited) {
@@ -3903,25 +4402,27 @@
               resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center space-y-2"><p>No Open Food Facts match, and the USDA DEMO_KEY limit was reached. CalorieTrack will never invent nutrition values.</p><button type="button" data-open-usda-settings="true" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-bold text-[11px] hover:bg-white transition">Save Your USDA Key in Settings</button></div>`;
               resultsEl.classList.remove('hidden');
             } else if (!webReached) {
-              setScannerStatus('Web nutrition search timed out or was blocked. Tap "Open Google Search" above to check macros and save below.', true);
+              setScannerStatus('Web nutrition search timed out or was blocked. Enter nutrition values manually below or tap "Open Google Search".', true);
             } else {
-              setScannerStatus('No exact match found online. Tap "Open Google Search" above to look it up and save below.', true);
-              resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center">No exact match found online. Tap <strong>Open Google Search</strong> above and enter the macros below to save it!</div>`;
+              setScannerStatus('No nutrition matches found. Enter the nutrition values manually below to save under this barcode.', true);
+              resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-300 text-center">No matching nutrition entries found. Enter the macros below or tap <strong>Open Google Search</strong> to look them up.</div>`;
               resultsEl.classList.remove('hidden');
             }
             return;
           }
 
+          const fmtVal = (v, unit = '') => (v === null || v === undefined ? '?' : `${v}${unit}`);
           resultsEl.innerHTML = combined.map((parsed, i) => `
             <button type="button" data-web-pick="${i}"
               class="w-full text-left px-3 py-2.5 flex items-center gap-2.5 hover:bg-zinc-700 transition">
               ${parsed.imageUrl ? `<img src="${escapeHtml(parsed.imageUrl)}" alt="" class="w-10 h-10 rounded-lg object-cover border border-zinc-800 shrink-0 bg-zinc-900" />` : '<div class="w-10 h-10 rounded-lg bg-zinc-800 text-zinc-50 border border-zinc-800 flex items-center justify-center shrink-0 text-[10px] font-bold">DB</div>'}
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <p class="text-xs font-bold text-zinc-50 truncate">${escapeHtml(parsed.name)}</p>
-                  <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-800 shrink-0">${escapeHtml(parsed.sourceTag || 'Web')}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <p class="text-xs font-bold text-zinc-50 truncate max-w-full">${escapeHtml(parsed.name)}</p>
+                  <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0">${escapeHtml(parsed.sourceTag || 'Web')}</span>
+                  <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-zinc-900 text-amber-400 border border-zinc-700 shrink-0">${escapeHtml(parsed.prepState || 'Standard / Packaged')}</span>
                 </div>
-                <p class="text-[11px] text-zinc-300">${escapeHtml(parsed.serving || '100g')} · <span class="text-zinc-50 font-semibold">${parsed.calories} kcal</span> · P ${parsed.protein}g · C ${parsed.carbs}g · F ${parsed.fat}g</p>
+                <p class="text-[11px] text-zinc-300">${escapeHtml(parsed.serving || '100g')} · <span class="text-zinc-50 font-semibold">${fmtVal(parsed.calories, ' kcal')}</span> · P ${fmtVal(parsed.protein, 'g')} · C ${fmtVal(parsed.carbs, 'g')} · F ${fmtVal(parsed.fat, 'g')}</p>
               </div>
               <span class="text-[11px] font-semibold text-zinc-50 shrink-0">Use →</span>
             </button>
@@ -3938,10 +4439,20 @@
       }
 
       function syncScannedFormCalories() {
-        const p = parseFloat(document.getElementById('saveFoodP').value) || 0;
-        const c = parseFloat(document.getElementById('saveFoodC').value) || 0;
-        const f = parseFloat(document.getElementById('saveFoodF').value) || 0;
-        document.getElementById('saveFoodCal').value = Math.round(p * 4 + c * 4 + f * 9);
+        clearMacroHighlights();
+        const pRaw = document.getElementById('saveFoodP').value.trim();
+        const cRaw = document.getElementById('saveFoodC').value.trim();
+        const fRaw = document.getElementById('saveFoodF').value.trim();
+        const calEl = document.getElementById('saveFoodCal');
+        if (pRaw === '' || cRaw === '' || fRaw === '') return;
+        const p = Number(pRaw);
+        const c = Number(cRaw);
+        const f = Number(fRaw);
+        if (!Number.isFinite(p) || !Number.isFinite(c) || !Number.isFinite(f)) return;
+        if (calEl.value.trim() === '' || calEl.dataset.autoCalc === 'true') {
+          calEl.value = String(Math.round(p * 4 + c * 4 + f * 9));
+          calEl.dataset.autoCalc = 'true';
+        }
       }
 
       // Scanner Modal Event Listeners
@@ -4040,7 +4551,7 @@
         }
       });
 
-      document.getElementById('searchWebNutritionBtn').addEventListener('click', searchWebForCoverFood);
+      document.getElementById('searchWebNutritionBtn').addEventListener('click', () => searchWebForCoverFood({ autoTriggered: false }));
       document.getElementById('coverProductNameInput').addEventListener('input', (e) => {
         const val = e.target.value.trim();
         document.getElementById('googleNutritionLink').href = `https://www.google.com/search?q=${encodeURIComponent(val || 'food')}+nutrition+facts`;
@@ -4054,19 +4565,36 @@
         if (!picked) return;
         document.getElementById('saveFoodNameInput').value = picked.name;
         document.getElementById('saveFoodServingInput').value = picked.serving || '100g';
-        document.getElementById('saveFoodP').value = picked.protein;
-        document.getElementById('saveFoodC').value = picked.carbs;
-        document.getElementById('saveFoodF').value = picked.fat;
-        document.getElementById('saveFoodCal').value = picked.calories;
-        showToast(`Loaded nutrition for ${picked.name}`, 'sky');
+        document.getElementById('saveFoodP').value = picked.protein !== null && picked.protein !== undefined ? String(picked.protein) : '';
+        document.getElementById('saveFoodC').value = picked.carbs !== null && picked.carbs !== undefined ? String(picked.carbs) : '';
+        document.getElementById('saveFoodF').value = picked.fat !== null && picked.fat !== undefined ? String(picked.fat) : '';
+        const calEl = document.getElementById('saveFoodCal');
+        calEl.value = picked.calories !== null && picked.calories !== undefined ? String(picked.calories) : '';
+        calEl.dataset.autoCalc = calEl.value === '' ? 'true' : 'false';
+        const firstMissing = highlightMissingMacroInputs();
+        if (firstMissing) {
+          showToast(`Loaded partial nutrition for ${picked.name}. Fill in the blank fields before saving.`, 'sky');
+          firstMissing.focus();
+        } else {
+          showToast(`Loaded nutrition for ${picked.name}`, 'sky');
+        }
       });
 
       ['saveFoodP', 'saveFoodC', 'saveFoodF'].forEach(id => {
         document.getElementById(id).addEventListener('input', syncScannedFormCalories);
       });
+      document.getElementById('saveFoodCal').addEventListener('input', (e) => {
+        e.target.classList.remove('border-rose-500');
+        e.target.dataset.autoCalc = e.target.value.trim() === '' ? 'true' : 'false';
+      });
 
       function handleSaveFound(shouldLog) {
         if (!currentFoundProduct) return;
+        if (!hasCompleteNutrition(currentFoundProduct)) {
+          openManualEntryWithProduct(currentFoundProduct, 'partial');
+          showToast('Some nutrition values are missing. Please fill them in first.', 'rose');
+          return;
+        }
         const saved = upsertFoodIntoDatabase(currentFoundProduct);
         if (shouldLog) {
           const meal = document.getElementById('foundMealSelect').value || state.selectedMeal;
@@ -4100,14 +4628,20 @@
           document.getElementById('saveFoodNameInput').focus();
           return;
         }
+        const firstMissing = highlightMissingMacroInputs();
+        if (firstMissing) {
+          showToast('Please fill in all nutrition fields (enter 0 if none) before saving or logging', 'rose');
+          firstMissing.focus();
+          return;
+        }
         const saved = upsertFoodIntoDatabase({
           name,
           barcode: currentScannedBarcode,
           serving: document.getElementById('saveFoodServingInput').value.trim() || '100g',
-          protein: parseFloat(document.getElementById('saveFoodP').value) || 0,
-          carbs: parseFloat(document.getElementById('saveFoodC').value) || 0,
-          fat: parseFloat(document.getElementById('saveFoodF').value) || 0,
-          calories: parseFloat(document.getElementById('saveFoodCal').value) || 0
+          protein: toNullableNum(document.getElementById('saveFoodP').value.trim()),
+          carbs: toNullableNum(document.getElementById('saveFoodC').value.trim()),
+          fat: toNullableNum(document.getElementById('saveFoodF').value.trim()),
+          calories: toNullableNum(document.getElementById('saveFoodCal').value.trim())
         });
         if (shouldLog) {
           const spec = parseServingSpec(saved.serving, saved.category);
@@ -4339,28 +4873,184 @@
         if (e.target.id === 'restoreConfirmModal') closeRestoreConfirmModal();
       });
 
+      function sanitizeRestoredId(rawId, prefix, idMap = null) {
+        const str = typeof rawId === 'string' ? rawId.trim() : '';
+        if (/^[a-zA-Z0-9_-]{1,64}$/.test(str)) {
+          return str;
+        }
+        if (idMap && str && idMap.has(str)) return idMap.get(str);
+        const fresh = `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+        if (idMap && str) idMap.set(str, fresh);
+        return fresh;
+      }
+
+      function sanitizeRestoredNumber(val, fallback = 0, min = 0, max = 1000000) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function sanitizeRestoredText(val, fallback = '', maxLen = 160) {
+        if (typeof val !== 'string') return fallback;
+        const cleaned = val.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+        return (cleaned || fallback).slice(0, maxLen);
+      }
+
+      function sanitizeRestoredBackup(parsed) {
+        const idMap = new Map();
+        const rawGoals = (parsed.goals && typeof parsed.goals === 'object' && !Array.isArray(parsed.goals)) ? parsed.goals : {};
+        const goals = {
+          calories: Math.round(sanitizeRestoredNumber(rawGoals.calories, defaultState.goals.calories, 100, 20000)),
+          protein: Math.round(sanitizeRestoredNumber(rawGoals.protein, defaultState.goals.protein, 0, 2000)),
+          carbs: Math.round(sanitizeRestoredNumber(rawGoals.carbs, defaultState.goals.carbs, 0, 3000)),
+          fat: Math.round(sanitizeRestoredNumber(rawGoals.fat, defaultState.goals.fat, 0, 1000)),
+          water: Math.round(sanitizeRestoredNumber(rawGoals.water, defaultState.goals.water, 0, 50)),
+          steps: Math.round(sanitizeRestoredNumber(rawGoals.steps, defaultState.goals.steps, 0, 200000))
+        };
+
+        const rawDays = (parsed.days && typeof parsed.days === 'object' && !Array.isArray(parsed.days)) ? parsed.days : {};
+        const days = {};
+        Object.keys(rawDays).forEach(dateKey => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+          const d = rawDays[dateKey];
+          if (!d || typeof d !== 'object' || Array.isArray(d)) return;
+          const rawEntries = Array.isArray(d.entries) ? d.entries : [];
+          const entries = rawEntries
+            .filter(e => e && typeof e === 'object' && !Array.isArray(e))
+            .map(e => {
+              const meal = MEALS.includes(e.meal) ? e.meal : 'Breakfast';
+              return {
+                id: sanitizeRestoredId(e.id, 'entry'),
+                name: sanitizeRestoredText(e.name, 'Food Item', 160),
+                meal,
+                calories: Math.round(sanitizeRestoredNumber(e.calories, 0, 0, 50000)),
+                protein: Number(sanitizeRestoredNumber(e.protein, 0, 0, 5000).toFixed(1)),
+                carbs: Number(sanitizeRestoredNumber(e.carbs, 0, 0, 5000).toFixed(1)),
+                fat: Number(sanitizeRestoredNumber(e.fat, 0, 0, 5000).toFixed(1)),
+                servings: Number(sanitizeRestoredNumber(e.servings, 1, 0.01, 1000).toFixed(2)),
+                unit: sanitizeRestoredText(e.unit, 'serving', 32),
+                baseAmount: Number(sanitizeRestoredNumber(e.baseAmount, 1, 0.01, 10000).toFixed(2)),
+                baseUnit: sanitizeRestoredText(e.baseUnit, 'serving', 32)
+              };
+            });
+          days[dateKey] = {
+            entries,
+            water: Math.round(sanitizeRestoredNumber(d.water, 0, 0, 50)),
+            steps: Math.round(sanitizeRestoredNumber(d.steps, 0, 0, 200000))
+          };
+        });
+
+        const customFoods = (Array.isArray(parsed.customFoods) ? parsed.customFoods : [])
+          .filter(cf => cf && typeof cf === 'object' && !Array.isArray(cf))
+          .map(cf => ({
+            id: sanitizeRestoredId(cf.id, 'cf', idMap),
+            name: sanitizeRestoredText(cf.name, 'Custom Food', 160),
+            category: sanitizeRestoredText(cf.category, 'Scanned Foods', 64),
+            calories: Math.round(sanitizeRestoredNumber(cf.calories, 0, 0, 50000)),
+            protein: Number(sanitizeRestoredNumber(cf.protein, 0, 0, 5000).toFixed(1)),
+            carbs: Number(sanitizeRestoredNumber(cf.carbs, 0, 0, 5000).toFixed(1)),
+            fat: Number(sanitizeRestoredNumber(cf.fat, 0, 0, 5000).toFixed(1)),
+            serving: sanitizeRestoredText(cf.serving, '100g', 64),
+            barcode: sanitizeRestoredText(cf.barcode, '', 32).replace(/[^a-zA-Z0-9_-]/g, '')
+          }));
+
+        const favorites = (Array.isArray(parsed.favorites) ? parsed.favorites : [])
+          .filter(fid => typeof fid === 'string')
+          .map(fid => idMap.has(fid.trim()) ? idMap.get(fid.trim()) : fid.trim())
+          .filter(fid => /^[a-zA-Z0-9_-]{1,64}$/.test(fid));
+
+        const hasValidNum = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
+        const recipes = (Array.isArray(parsed.recipes) ? parsed.recipes : [])
+          .filter(r => r && typeof r === 'object' && !Array.isArray(r))
+          .map(r => {
+            const rawIngs = Array.isArray(r.ingredients) ? r.ingredients : [];
+            const ingredients = rawIngs
+              .filter(ing => ing && typeof ing === 'object' && !Array.isArray(ing))
+              .map(ing => {
+                const qty = Number(sanitizeRestoredNumber(ing.qty, 1, 0.01, 10000).toFixed(2));
+                const unit = sanitizeRestoredText(ing.unit, 'serving', 32);
+                const baseAmount = Number(sanitizeRestoredNumber(ing.baseAmount, 100, 0.01, 10000).toFixed(2));
+                const baseUnit = sanitizeRestoredText(ing.baseUnit, 'g', 32);
+                const multRaw = unitToServingMultiplier(qty, unit, baseAmount, baseUnit);
+                const mult = (Number.isFinite(multRaw) && multRaw > 0) ? multRaw : 1;
+
+                const hasBaseCal = hasValidNum(ing.baseCalories);
+                const hasBasePro = hasValidNum(ing.baseProtein);
+                const hasBaseCarb = hasValidNum(ing.baseCarbs);
+                const hasBaseFat = hasValidNum(ing.baseFat);
+                const hasCal = hasValidNum(ing.calories);
+                const hasPro = hasValidNum(ing.protein);
+                const hasCarb = hasValidNum(ing.carbs);
+                const hasFat = hasValidNum(ing.fat);
+
+                const baseCalories = Math.round(sanitizeRestoredNumber(hasBaseCal ? ing.baseCalories : (hasCal ? Number(ing.calories) / mult : 0), 0, 0, 50000));
+                const baseProtein = Number(sanitizeRestoredNumber(hasBasePro ? ing.baseProtein : (hasPro ? Number(ing.protein) / mult : 0), 0, 0, 5000).toFixed(1));
+                const baseCarbs = Number(sanitizeRestoredNumber(hasBaseCarb ? ing.baseCarbs : (hasCarb ? Number(ing.carbs) / mult : 0), 0, 0, 5000).toFixed(1));
+                const baseFat = Number(sanitizeRestoredNumber(hasBaseFat ? ing.baseFat : (hasFat ? Number(ing.fat) / mult : 0), 0, 0, 5000).toFixed(1));
+
+                const calories = Math.round(sanitizeRestoredNumber(hasCal ? ing.calories : baseCalories * mult, 0, 0, 50000));
+                const protein = Number(sanitizeRestoredNumber(hasPro ? ing.protein : baseProtein * mult, 0, 0, 5000).toFixed(1));
+                const carbs = Number(sanitizeRestoredNumber(hasCarb ? ing.carbs : baseCarbs * mult, 0, 0, 5000).toFixed(1));
+                const fat = Number(sanitizeRestoredNumber(hasFat ? ing.fat : baseFat * mult, 0, 0, 5000).toFixed(1));
+
+                return {
+                  foodId: typeof ing.foodId === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(ing.foodId.trim()) ? ing.foodId.trim() : '',
+                  name: sanitizeRestoredText(ing.name, 'Ingredient', 160),
+                  serving: sanitizeRestoredText(ing.serving, '1 serving', 64),
+                  qty,
+                  unit,
+                  baseAmount,
+                  baseUnit,
+                  baseCalories,
+                  baseProtein,
+                  baseCarbs,
+                  baseFat,
+                  calories,
+                  protein,
+                  carbs,
+                  fat
+                };
+              });
+            const computed = computeRecipeTotals(ingredients);
+            return {
+              id: sanitizeRestoredId(r.id, 'rec'),
+              name: sanitizeRestoredText(r.name, 'Recipe', 160),
+              servings: Number(sanitizeRestoredNumber(r.servings, 1, 0.1, 100).toFixed(2)),
+              ingredients,
+              calories: hasValidNum(r.calories) ? Math.round(sanitizeRestoredNumber(r.calories, computed.calories, 0, 100000)) : computed.calories,
+              protein: hasValidNum(r.protein) ? Number(sanitizeRestoredNumber(r.protein, computed.protein, 0, 10000).toFixed(1)) : computed.protein,
+              carbs: hasValidNum(r.carbs) ? Number(sanitizeRestoredNumber(r.carbs, computed.carbs, 0, 10000).toFixed(1)) : computed.carbs,
+              fat: hasValidNum(r.fat) ? Number(sanitizeRestoredNumber(r.fat, computed.fat, 0, 10000).toFixed(1)) : computed.fat,
+              totalWeightG: hasValidNum(r.totalWeightG) && Number(r.totalWeightG) > 0 ? Math.round(sanitizeRestoredNumber(r.totalWeightG, computed.totalWeightG, 1, 100000)) : computed.totalWeightG
+            };
+          });
+
+        return { goals, days, customFoods, favorites, recipes };
+      }
+
       document.getElementById('confirmRestoreBtn').addEventListener('click', () => {
         if (!pendingRestorePayload) return;
         const parsed = pendingRestorePayload;
-        state.goals = { ...defaultState.goals, ...(parsed.goals && typeof parsed.goals === 'object' ? parsed.goals : {}) };
-        const restoredDays = parsed.days && typeof parsed.days === 'object' && !Array.isArray(parsed.days) ? parsed.days : {};
-        Object.keys(restoredDays).forEach(k => {
-          if (restoredDays[k] && typeof restoredDays[k] === 'object') {
-            restoredDays[k].steps = Math.max(0, parseInt(restoredDays[k].steps, 10) || 0);
-          }
-        });
-        state.days = restoredDays;
-        state.favorites = Array.isArray(parsed.favorites) ? parsed.favorites : [];
-        state.recipes = Array.isArray(parsed.recipes) ? parsed.recipes : [];
-        state.customFoods = Array.isArray(parsed.customFoods) ? parsed.customFoods : [];
+        const clean = sanitizeRestoredBackup(parsed);
+        state.goals = clean.goals;
+        state.days = clean.days;
+        state.favorites = clean.favorites;
+        state.recipes = clean.recipes;
+        state.customFoods = clean.customFoods;
 
-        // Re-hydrate restored customFoods into FOOD_LIBRARY without duplicating existing IDs
+        // Remove all old custom foods (ids starting with cf_) from FOOD_LIBRARY before restoring
+        for (let i = FOOD_LIBRARY.length - 1; i >= 0; i--) {
+          if (FOOD_LIBRARY[i] && String(FOOD_LIBRARY[i].id || '').startsWith('cf_')) {
+            FOOD_LIBRARY.splice(i, 1);
+          }
+        }
+        // Re-hydrate restored customFoods into FOOD_LIBRARY without overwriting built-in entries
         state.customFoods.forEach(cf => {
           if (!cf || !cf.id) return;
           const existingIdx = FOOD_LIBRARY.findIndex(f => f.id === cf.id);
-          if (existingIdx >= 0) {
+          if (existingIdx >= 0 && String(cf.id).startsWith('cf_')) {
             FOOD_LIBRARY[existingIdx] = cf;
-          } else {
+          } else if (existingIdx < 0) {
             FOOD_LIBRARY.push(cf);
           }
         });
@@ -4372,7 +5062,7 @@
         saveState();
         renderAll();
         closeRestoreConfirmModal();
-        showToast('Backup restored successfully!', 'emerald');
+        showToast('Backup restored safely!', 'emerald');
       });
 
       document.getElementById('restoreJsonInput').addEventListener('change', (e) => {

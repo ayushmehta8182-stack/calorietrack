@@ -1864,6 +1864,7 @@ const FOOD_LIBRARY = [
   { id: 'f1871', name: 'Pintola Organic Brown Rice Cakes (Unsalted)', serving: '2 cakes (16g)', calories: 61, protein: 1.3, carbs: 13.0, fat: 0.4, category: 'Pintola' },
   { id: 'f1872', name: 'Pintola Organic Multigrain Brown Rice Cakes (Salted)', serving: '2 cakes (16g)', calories: 60, protein: 1.4, carbs: 12.6, fat: 0.5, category: 'Pintola' },
   { id: 'f1873', name: 'Pintola Organic Multigrain Brown Rice Cakes (Unsalted)', serving: '2 cakes (16g)', calories: 60, protein: 1.4, carbs: 12.6, fat: 0.5, category: 'Pintola' },
+  { id: 'f1874', name: 'Tata Sampann Kala Chana (Dry)', serving: '100g dry', calories: 287, protein: 18.8, carbs: 39.6, fat: 5.1, category: 'Protein', barcode: '8904043926308' },
 ];
 if (typeof window !== 'undefined') {
   window.FOOD_LIBRARY = FOOD_LIBRARY;
